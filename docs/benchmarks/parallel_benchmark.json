@@ -1,0 +1,44 @@
+{
+ "asr4+det4_12s": {
+  "sequential_ms": 1146,
+  "parallel_wall_ms": 1006,
+  "asr_in_parallel_ms": 1006,
+  "detector_in_parallel_ms": 542,
+  "asr_warmup_ms": 523.5
+ },
+ "asr4+det4_60s": {
+  "sequential_ms": 2592,
+  "parallel_wall_ms": 2231,
+  "asr_in_parallel_ms": 2231,
+  "detector_in_parallel_ms": 471,
+  "asr_warmup_ms": 523.5
+ },
+ "asr3+det1_12s": {
+  "sequential_ms": 1631,
+  "parallel_wall_ms": 919,
+  "asr_in_parallel_ms": 918,
+  "detector_in_parallel_ms": 824,
+  "asr_warmup_ms": 601.5
+ },
+ "asr3+det1_60s": {
+  "sequential_ms": 3086,
+  "parallel_wall_ms": 2301,
+  "asr_in_parallel_ms": 2300,
+  "detector_in_parallel_ms": 694,
+  "asr_warmup_ms": 601.5
+ },
+ "asr2+det2_12s": {
+  "sequential_ms": 1199,
+  "parallel_wall_ms": 854,
+  "asr_in_parallel_ms": 854,
+  "detector_in_parallel_ms": 522,
+  "asr_warmup_ms": 647.5
+ },
+ "asr2+det2_60s": {
+  "sequential_ms": 2455,
+  "parallel_wall_ms": 1894,
+  "asr_in_parallel_ms": 1894,
+  "detector_in_parallel_ms": 517,
+  "asr_warmup_ms": 647.5
+ }
+}

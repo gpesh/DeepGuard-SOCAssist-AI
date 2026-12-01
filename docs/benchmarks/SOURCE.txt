@@ -1,0 +1,1 @@
+Derived from ASVspoof 2019 LA eval bona fide clips (genuine_* in /workspace/test_set), ODC-By. Concatenated with 0.3 s gaps for timing benchmarks only.

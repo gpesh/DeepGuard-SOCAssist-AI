@@ -1,0 +1,32 @@
+{
+ "12s": {
+  "validate_load": 1.8,
+  "aasist": 448.4,
+  "asr": 799.3,
+  "parallel_wall": 799.9,
+  "intent_rules": 0.3,
+  "total_to_intent": 801.8,
+  "total_max": 979.7
+ },
+ "30s": {
+  "validate_load": 4.2,
+  "aasist": 459.2,
+  "asr": 962.0,
+  "parallel_wall": 962.5,
+  "intent_rules": 0.5,
+  "total_to_intent": 969.0,
+  "total_max": 1000.1
+ },
+ "60s": {
+  "validate_load": 7.1,
+  "aasist": 444.2,
+  "asr": 1682.5,
+  "parallel_wall": 1683.0,
+  "intent_rules": 0.8,
+  "total_to_intent": 1690.9,
+  "total_max": 1783.6
+ },
+ "startup_ms": 8426.8,
+ "aasist_warmup_ms": 580.2,
+ "asr_warmup_ms": 698.5
+}

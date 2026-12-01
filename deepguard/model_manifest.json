@@ -1,0 +1,29 @@
+{
+  "_comment": "Pinned model artefacts for DeepGuard. Any hash mismatch = refuse to load. Source: github.com/clovaai/aasist (MIT, Copyright (c) 2021-present NAVER Corp.)",
+  "source_repo": "https://github.com/clovaai/aasist",
+  "source_commit": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+  "license": "MIT",
+  "training_data": "ASVspoof 2019 LA (train partition)",
+  "code": {
+    "file": "AASIST.py",
+    "sha256": "9e0d3e80937dd0577beea7883098465a479da23a198ebc0d712abcc59b0bec50"
+  },
+  "models": {
+    "AASIST-L": {
+      "role": "primary",
+      "weights": "weights/AASIST-L.pth",
+      "weights_sha256": "814331d088032bb4c3fa61cc014789eadeed464209dd094ab3a2dd6ffbdce27a",
+      "config": "AASIST-L.conf",
+      "config_sha256": "9e2e2610b2260b421bf2083646dde4747a6a5cdd138015066d83bc61b6b214cf",
+      "params": 85306
+    },
+    "AASIST": {
+      "role": "backup",
+      "weights": "weights/AASIST.pth",
+      "weights_sha256": "51d2d9cf0738172f61e2a384ec50a54a55363240f67c971ed55a92435bc1a1c0",
+      "config": "AASIST.conf",
+      "config_sha256": "c25023331685027cce90e1b9a0d2df10aa04b2a27d9b27d5afa36e6815b0fe76",
+      "params": 297866
+    }
+  }
+}

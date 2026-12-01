@@ -1,0 +1,13 @@
+{
+  "clip_id": "DG-731EC7D8",
+  "ticket_id": "HD-2026-20101",
+  "timestamp": "2026-11-21T14:05:12Z",
+  "claimed_employee": "Jordan Avery",
+  "request_type": "password reset",
+  "claimed_role": "employee",
+  "privileged_request": false,
+  "source_ip": "198.51.100.24",
+  "callback_number": "+1-555-0142",
+  "caller_email": "jordan.avery@apexregional.example",
+  "audio_sha256": "0e7c1a4140e90b0f8b24534bfd64fc67954e2bc1bd03340a4b4e4cd8523c74ff"
+}

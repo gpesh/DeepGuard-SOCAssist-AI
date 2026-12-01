@@ -1,0 +1,35 @@
+{
+ "tiny.en": {
+  "load_ms": 406.8,
+  "warmup_ms": 2050.7,
+  "12s_median_ms": 493,
+  "12s_max_ms": 987,
+  "sample_12s": "However, there could be more bad weather to come. I love it here. So far he has not done so. But it's his heart picture.",
+  "30s_median_ms": 761,
+  "30s_max_ms": 778,
+  "60s_median_ms": 1008,
+  "60s_max_ms": 1061
+ },
+ "base.en": {
+  "load_ms": 522.8,
+  "warmup_ms": 4.4,
+  "12s_median_ms": 718,
+  "12s_max_ms": 752,
+  "sample_12s": "However, there could be more bad weather to come. I love it here. So far he has not done so. But it's his harp picture.",
+  "30s_median_ms": 1201,
+  "30s_max_ms": 1220,
+  "60s_median_ms": 1998,
+  "60s_max_ms": 2087
+ },
+ "small.en": {
+  "load_ms": 1336.2,
+  "warmup_ms": 6.0,
+  "12s_median_ms": 1715,
+  "12s_max_ms": 1782,
+  "sample_12s": "However, there could be more bad weather to come. I love it here. So far he has not done so. But it's his Harpet show.",
+  "30s_median_ms": 2727,
+  "30s_max_ms": 2744,
+  "60s_median_ms": 4755,
+  "60s_max_ms": 4788
+ }
+}
