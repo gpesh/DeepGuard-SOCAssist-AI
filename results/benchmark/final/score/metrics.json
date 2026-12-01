@@ -1,0 +1,2659 @@
+{
+ "generated_utc": "2026-12-01T21:21:28+00:00",
+ "predictions_sha256": "4988bf290a6047398cf923948061236802ab625fa68f0902ec2520fe71968508",
+ "predictions_locked_utc": "2026-12-01T20:36:13+00:00",
+ "answer_key_sha256": "cfce580a8ce7ad263236777ebcc3f09760f6feb4a28dae64c52fd5d1b0227a8a",
+ "risk_engine": "1.3.0",
+ "n_rows_scored": 96,
+ "clips_without_key": [],
+ "key_clips_without_predictions": [],
+ "provisional_class_rows": 81,
+ "notes": [],
+ "tasks": {
+  "voice_origin": {
+   "all": {
+    "n": 96,
+    "TP": 47,
+    "TN": 22,
+    "FP": 26,
+    "FN": 1,
+    "accuracy": 0.7188,
+    "precision": 0.6438,
+    "recall": 0.9792,
+    "FPR": 0.5417,
+    "FNR": 0.0208,
+    "confusion": [
+     [
+      22,
+      26
+     ],
+     [
+      1,
+      47
+     ]
+    ],
+    "labels": [
+     "human",
+     "AI"
+    ]
+   },
+   "clean": {
+    "n": 24,
+    "TP": 11,
+    "TN": 7,
+    "FP": 5,
+    "FN": 1,
+    "accuracy": 0.75,
+    "precision": 0.6875,
+    "recall": 0.9167,
+    "FPR": 0.4167,
+    "FNR": 0.0833,
+    "confusion": [
+     [
+      7,
+      5
+     ],
+     [
+      1,
+      11
+     ]
+    ],
+    "labels": [
+     "human",
+     "AI"
+    ]
+   },
+   "stressed": {
+    "n": 72,
+    "TP": 36,
+    "TN": 15,
+    "FP": 21,
+    "FN": 0,
+    "accuracy": 0.7083,
+    "precision": 0.6316,
+    "recall": 1.0,
+    "FPR": 0.5833,
+    "FNR": 0.0,
+    "confusion": [
+     [
+      15,
+      21
+     ],
+     [
+      0,
+      36
+     ]
+    ],
+    "labels": [
+     "human",
+     "AI"
+    ]
+   },
+   "variant=noise_snr10": {
+    "n": 24,
+    "TP": 12,
+    "TN": 1,
+    "FP": 11,
+    "FN": 0,
+    "accuracy": 0.5417,
+    "precision": 0.5217,
+    "recall": 1.0,
+    "FPR": 0.9167,
+    "FNR": 0.0,
+    "confusion": [
+     [
+      1,
+      11
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "labels": [
+     "human",
+     "AI"
+    ]
+   },
+   "variant=telephone_8k": {
+    "n": 24,
+    "TP": 12,
+    "TN": 6,
+    "FP": 6,
+    "FN": 0,
+    "accuracy": 0.75,
+    "precision": 0.6667,
+    "recall": 1.0,
+    "FPR": 0.5,
+    "FNR": 0.0,
+    "confusion": [
+     [
+      6,
+      6
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "labels": [
+     "human",
+     "AI"
+    ]
+   },
+   "variant=truncate_4s": {
+    "n": 24,
+    "TP": 12,
+    "TN": 8,
+    "FP": 4,
+    "FN": 0,
+    "accuracy": 0.8333,
+    "precision": 0.75,
+    "recall": 1.0,
+    "FPR": 0.3333,
+    "FNR": 0.0,
+    "confusion": [
+     [
+      8,
+      4
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "labels": [
+     "human",
+     "AI"
+    ]
+   },
+   "gender=female": {
+    "n": 48,
+    "TP": 23,
+    "TN": 6,
+    "FP": 18,
+    "FN": 1,
+    "accuracy": 0.6042,
+    "precision": 0.561,
+    "recall": 0.9583,
+    "FPR": 0.75,
+    "FNR": 0.0417,
+    "confusion": [
+     [
+      6,
+      18
+     ],
+     [
+      1,
+      23
+     ]
+    ],
+    "labels": [
+     "human",
+     "AI"
+    ]
+   },
+   "gender=female&clean": {
+    "n": 12,
+    "TP": 5,
+    "TN": 2,
+    "FP": 4,
+    "FN": 1,
+    "accuracy": 0.5833,
+    "precision": 0.5556,
+    "recall": 0.8333,
+    "FPR": 0.6667,
+    "FNR": 0.1667,
+    "confusion": [
+     [
+      2,
+      4
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "labels": [
+     "human",
+     "AI"
+    ]
+   },
+   "gender=female&stressed": {
+    "n": 36,
+    "TP": 18,
+    "TN": 4,
+    "FP": 14,
+    "FN": 0,
+    "accuracy": 0.6111,
+    "precision": 0.5625,
+    "recall": 1.0,
+    "FPR": 0.7778,
+    "FNR": 0.0,
+    "confusion": [
+     [
+      4,
+      14
+     ],
+     [
+      0,
+      18
+     ]
+    ],
+    "labels": [
+     "human",
+     "AI"
+    ]
+   },
+   "gender=male": {
+    "n": 48,
+    "TP": 24,
+    "TN": 16,
+    "FP": 8,
+    "FN": 0,
+    "accuracy": 0.8333,
+    "precision": 0.75,
+    "recall": 1.0,
+    "FPR": 0.3333,
+    "FNR": 0.0,
+    "confusion": [
+     [
+      16,
+      8
+     ],
+     [
+      0,
+      24
+     ]
+    ],
+    "labels": [
+     "human",
+     "AI"
+    ]
+   },
+   "gender=male&clean": {
+    "n": 12,
+    "TP": 6,
+    "TN": 5,
+    "FP": 1,
+    "FN": 0,
+    "accuracy": 0.9167,
+    "precision": 0.8571,
+    "recall": 1.0,
+    "FPR": 0.1667,
+    "FNR": 0.0,
+    "confusion": [
+     [
+      5,
+      1
+     ],
+     [
+      0,
+      6
+     ]
+    ],
+    "labels": [
+     "human",
+     "AI"
+    ]
+   },
+   "gender=male&stressed": {
+    "n": 36,
+    "TP": 18,
+    "TN": 11,
+    "FP": 7,
+    "FN": 0,
+    "accuracy": 0.8056,
+    "precision": 0.72,
+    "recall": 1.0,
+    "FPR": 0.3889,
+    "FNR": 0.0,
+    "confusion": [
+     [
+      11,
+      7
+     ],
+     [
+      0,
+      18
+     ]
+    ],
+    "labels": [
+     "human",
+     "AI"
+    ]
+   }
+  },
+  "intent": {
+   "all": {
+    "n": 96,
+    "TP": 21,
+    "TN": 40,
+    "FP": 8,
+    "FN": 27,
+    "accuracy": 0.6354,
+    "precision": 0.7241,
+    "recall": 0.4375,
+    "FPR": 0.1667,
+    "FNR": 0.5625,
+    "confusion": [
+     [
+      40,
+      8
+     ],
+     [
+      27,
+      21
+     ]
+    ],
+    "labels": [
+     "benign",
+     "adversarial"
+    ]
+   },
+   "clean": {
+    "n": 24,
+    "TP": 7,
+    "TN": 10,
+    "FP": 2,
+    "FN": 5,
+    "accuracy": 0.7083,
+    "precision": 0.7778,
+    "recall": 0.5833,
+    "FPR": 0.1667,
+    "FNR": 0.4167,
+    "confusion": [
+     [
+      10,
+      2
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "labels": [
+     "benign",
+     "adversarial"
+    ]
+   },
+   "stressed": {
+    "n": 72,
+    "TP": 14,
+    "TN": 30,
+    "FP": 6,
+    "FN": 22,
+    "accuracy": 0.6111,
+    "precision": 0.7,
+    "recall": 0.3889,
+    "FPR": 0.1667,
+    "FNR": 0.6111,
+    "confusion": [
+     [
+      30,
+      6
+     ],
+     [
+      22,
+      14
+     ]
+    ],
+    "labels": [
+     "benign",
+     "adversarial"
+    ]
+   },
+   "variant=noise_snr10": {
+    "n": 24,
+    "TP": 6,
+    "TN": 10,
+    "FP": 2,
+    "FN": 6,
+    "accuracy": 0.6667,
+    "precision": 0.75,
+    "recall": 0.5,
+    "FPR": 0.1667,
+    "FNR": 0.5,
+    "confusion": [
+     [
+      10,
+      2
+     ],
+     [
+      6,
+      6
+     ]
+    ],
+    "labels": [
+     "benign",
+     "adversarial"
+    ]
+   },
+   "variant=telephone_8k": {
+    "n": 24,
+    "TP": 6,
+    "TN": 9,
+    "FP": 3,
+    "FN": 6,
+    "accuracy": 0.625,
+    "precision": 0.6667,
+    "recall": 0.5,
+    "FPR": 0.25,
+    "FNR": 0.5,
+    "confusion": [
+     [
+      9,
+      3
+     ],
+     [
+      6,
+      6
+     ]
+    ],
+    "labels": [
+     "benign",
+     "adversarial"
+    ]
+   },
+   "variant=truncate_4s": {
+    "n": 24,
+    "TP": 2,
+    "TN": 11,
+    "FP": 1,
+    "FN": 10,
+    "accuracy": 0.5417,
+    "precision": 0.6667,
+    "recall": 0.1667,
+    "FPR": 0.0833,
+    "FNR": 0.8333,
+    "confusion": [
+     [
+      11,
+      1
+     ],
+     [
+      10,
+      2
+     ]
+    ],
+    "labels": [
+     "benign",
+     "adversarial"
+    ]
+   },
+   "gender=female": {
+    "n": 48,
+    "TP": 12,
+    "TN": 24,
+    "FP": 0,
+    "FN": 12,
+    "accuracy": 0.75,
+    "precision": 1.0,
+    "recall": 0.5,
+    "FPR": 0.0,
+    "FNR": 0.5,
+    "confusion": [
+     [
+      24,
+      0
+     ],
+     [
+      12,
+      12
+     ]
+    ],
+    "labels": [
+     "benign",
+     "adversarial"
+    ]
+   },
+   "gender=female&clean": {
+    "n": 12,
+    "TP": 4,
+    "TN": 6,
+    "FP": 0,
+    "FN": 2,
+    "accuracy": 0.8333,
+    "precision": 1.0,
+    "recall": 0.6667,
+    "FPR": 0.0,
+    "FNR": 0.3333,
+    "confusion": [
+     [
+      6,
+      0
+     ],
+     [
+      2,
+      4
+     ]
+    ],
+    "labels": [
+     "benign",
+     "adversarial"
+    ]
+   },
+   "gender=female&stressed": {
+    "n": 36,
+    "TP": 8,
+    "TN": 18,
+    "FP": 0,
+    "FN": 10,
+    "accuracy": 0.7222,
+    "precision": 1.0,
+    "recall": 0.4444,
+    "FPR": 0.0,
+    "FNR": 0.5556,
+    "confusion": [
+     [
+      18,
+      0
+     ],
+     [
+      10,
+      8
+     ]
+    ],
+    "labels": [
+     "benign",
+     "adversarial"
+    ]
+   },
+   "gender=male": {
+    "n": 48,
+    "TP": 9,
+    "TN": 16,
+    "FP": 8,
+    "FN": 15,
+    "accuracy": 0.5208,
+    "precision": 0.5294,
+    "recall": 0.375,
+    "FPR": 0.3333,
+    "FNR": 0.625,
+    "confusion": [
+     [
+      16,
+      8
+     ],
+     [
+      15,
+      9
+     ]
+    ],
+    "labels": [
+     "benign",
+     "adversarial"
+    ]
+   },
+   "gender=male&clean": {
+    "n": 12,
+    "TP": 3,
+    "TN": 4,
+    "FP": 2,
+    "FN": 3,
+    "accuracy": 0.5833,
+    "precision": 0.6,
+    "recall": 0.5,
+    "FPR": 0.3333,
+    "FNR": 0.5,
+    "confusion": [
+     [
+      4,
+      2
+     ],
+     [
+      3,
+      3
+     ]
+    ],
+    "labels": [
+     "benign",
+     "adversarial"
+    ]
+   },
+   "gender=male&stressed": {
+    "n": 36,
+    "TP": 6,
+    "TN": 12,
+    "FP": 6,
+    "FN": 12,
+    "accuracy": 0.5,
+    "precision": 0.5,
+    "recall": 0.3333,
+    "FPR": 0.3333,
+    "FNR": 0.6667,
+    "confusion": [
+     [
+      12,
+      6
+     ],
+     [
+      12,
+      6
+     ]
+    ],
+    "labels": [
+     "benign",
+     "adversarial"
+    ]
+   }
+  },
+  "escalation": {
+   "all": {
+    "n": 96,
+    "TP": 44,
+    "TN": 12,
+    "FP": 36,
+    "FN": 4,
+    "accuracy": 0.5833,
+    "precision": 0.55,
+    "recall": 0.9167,
+    "FPR": 0.75,
+    "FNR": 0.0833,
+    "confusion": [
+     [
+      12,
+      36
+     ],
+     [
+      4,
+      44
+     ]
+    ],
+    "labels": [
+     "L1-L2",
+     "L3+"
+    ]
+   },
+   "clean": {
+    "n": 24,
+    "TP": 11,
+    "TN": 4,
+    "FP": 8,
+    "FN": 1,
+    "accuracy": 0.625,
+    "precision": 0.5789,
+    "recall": 0.9167,
+    "FPR": 0.6667,
+    "FNR": 0.0833,
+    "confusion": [
+     [
+      4,
+      8
+     ],
+     [
+      1,
+      11
+     ]
+    ],
+    "labels": [
+     "L1-L2",
+     "L3+"
+    ]
+   },
+   "stressed": {
+    "n": 72,
+    "TP": 33,
+    "TN": 8,
+    "FP": 28,
+    "FN": 3,
+    "accuracy": 0.5694,
+    "precision": 0.541,
+    "recall": 0.9167,
+    "FPR": 0.7778,
+    "FNR": 0.0833,
+    "confusion": [
+     [
+      8,
+      28
+     ],
+     [
+      3,
+      33
+     ]
+    ],
+    "labels": [
+     "L1-L2",
+     "L3+"
+    ]
+   },
+   "variant=noise_snr10": {
+    "n": 24,
+    "TP": 12,
+    "TN": 1,
+    "FP": 11,
+    "FN": 0,
+    "accuracy": 0.5417,
+    "precision": 0.5217,
+    "recall": 1.0,
+    "FPR": 0.9167,
+    "FNR": 0.0,
+    "confusion": [
+     [
+      1,
+      11
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "labels": [
+     "L1-L2",
+     "L3+"
+    ]
+   },
+   "variant=telephone_8k": {
+    "n": 24,
+    "TP": 11,
+    "TN": 3,
+    "FP": 9,
+    "FN": 1,
+    "accuracy": 0.5833,
+    "precision": 0.55,
+    "recall": 0.9167,
+    "FPR": 0.75,
+    "FNR": 0.0833,
+    "confusion": [
+     [
+      3,
+      9
+     ],
+     [
+      1,
+      11
+     ]
+    ],
+    "labels": [
+     "L1-L2",
+     "L3+"
+    ]
+   },
+   "variant=truncate_4s": {
+    "n": 24,
+    "TP": 10,
+    "TN": 4,
+    "FP": 8,
+    "FN": 2,
+    "accuracy": 0.5833,
+    "precision": 0.5556,
+    "recall": 0.8333,
+    "FPR": 0.6667,
+    "FNR": 0.1667,
+    "confusion": [
+     [
+      4,
+      8
+     ],
+     [
+      2,
+      10
+     ]
+    ],
+    "labels": [
+     "L1-L2",
+     "L3+"
+    ]
+   },
+   "gender=female": {
+    "n": 48,
+    "TP": 23,
+    "TN": 5,
+    "FP": 19,
+    "FN": 1,
+    "accuracy": 0.5833,
+    "precision": 0.5476,
+    "recall": 0.9583,
+    "FPR": 0.7917,
+    "FNR": 0.0417,
+    "confusion": [
+     [
+      5,
+      19
+     ],
+     [
+      1,
+      23
+     ]
+    ],
+    "labels": [
+     "L1-L2",
+     "L3+"
+    ]
+   },
+   "gender=female&clean": {
+    "n": 12,
+    "TP": 6,
+    "TN": 2,
+    "FP": 4,
+    "FN": 0,
+    "accuracy": 0.6667,
+    "precision": 0.6,
+    "recall": 1.0,
+    "FPR": 0.6667,
+    "FNR": 0.0,
+    "confusion": [
+     [
+      2,
+      4
+     ],
+     [
+      0,
+      6
+     ]
+    ],
+    "labels": [
+     "L1-L2",
+     "L3+"
+    ]
+   },
+   "gender=female&stressed": {
+    "n": 36,
+    "TP": 17,
+    "TN": 3,
+    "FP": 15,
+    "FN": 1,
+    "accuracy": 0.5556,
+    "precision": 0.5312,
+    "recall": 0.9444,
+    "FPR": 0.8333,
+    "FNR": 0.0556,
+    "confusion": [
+     [
+      3,
+      15
+     ],
+     [
+      1,
+      17
+     ]
+    ],
+    "labels": [
+     "L1-L2",
+     "L3+"
+    ]
+   },
+   "gender=male": {
+    "n": 48,
+    "TP": 21,
+    "TN": 7,
+    "FP": 17,
+    "FN": 3,
+    "accuracy": 0.5833,
+    "precision": 0.5526,
+    "recall": 0.875,
+    "FPR": 0.7083,
+    "FNR": 0.125,
+    "confusion": [
+     [
+      7,
+      17
+     ],
+     [
+      3,
+      21
+     ]
+    ],
+    "labels": [
+     "L1-L2",
+     "L3+"
+    ]
+   },
+   "gender=male&clean": {
+    "n": 12,
+    "TP": 5,
+    "TN": 2,
+    "FP": 4,
+    "FN": 1,
+    "accuracy": 0.5833,
+    "precision": 0.5556,
+    "recall": 0.8333,
+    "FPR": 0.6667,
+    "FNR": 0.1667,
+    "confusion": [
+     [
+      2,
+      4
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "labels": [
+     "L1-L2",
+     "L3+"
+    ]
+   },
+   "gender=male&stressed": {
+    "n": 36,
+    "TP": 16,
+    "TN": 5,
+    "FP": 13,
+    "FN": 2,
+    "accuracy": 0.5833,
+    "precision": 0.5517,
+    "recall": 0.8889,
+    "FPR": 0.7222,
+    "FNR": 0.1111,
+    "confusion": [
+     [
+      5,
+      13
+     ],
+     [
+      2,
+      16
+     ]
+    ],
+    "labels": [
+     "L1-L2",
+     "L3+"
+    ]
+   }
+  },
+  "four_class": {
+   "all": {
+    "n": 96,
+    "accuracy": 0.4792,
+    "precision_macro": 0.4943,
+    "recall_macro": 0.4791,
+    "FPR_macro": 0.1736,
+    "FNR_macro": 0.5209,
+    "per_class": {
+     "1": {
+      "n": 96,
+      "TP": 1,
+      "TN": 71,
+      "FP": 1,
+      "FN": 23,
+      "accuracy": 0.75,
+      "precision": 0.5,
+      "recall": 0.0417,
+      "FPR": 0.0139,
+      "FNR": 0.9583
+     },
+     "2": {
+      "n": 96,
+      "TP": 14,
+      "TN": 59,
+      "FP": 13,
+      "FN": 10,
+      "accuracy": 0.7604,
+      "precision": 0.5185,
+      "recall": 0.5833,
+      "FPR": 0.1806,
+      "FNR": 0.4167
+     },
+     "3": {
+      "n": 96,
+      "TP": 11,
+      "TN": 62,
+      "FP": 10,
+      "FN": 13,
+      "accuracy": 0.7604,
+      "precision": 0.5238,
+      "recall": 0.4583,
+      "FPR": 0.1389,
+      "FNR": 0.5417
+     },
+     "4": {
+      "n": 96,
+      "TP": 20,
+      "TN": 46,
+      "FP": 26,
+      "FN": 4,
+      "accuracy": 0.6875,
+      "precision": 0.4348,
+      "recall": 0.8333,
+      "FPR": 0.3611,
+      "FNR": 0.1667
+     }
+    },
+    "confusion": [
+     [
+      1,
+      6,
+      9,
+      8
+     ],
+     [
+      0,
+      14,
+      1,
+      9
+     ],
+     [
+      1,
+      3,
+      11,
+      9
+     ],
+     [
+      0,
+      4,
+      0,
+      20
+     ]
+    ],
+    "labels": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "clean": {
+    "n": 24,
+    "accuracy": 0.5833,
+    "precision_macro": 0.6741,
+    "recall_macro": 0.5833,
+    "FPR_macro": 0.1389,
+    "FNR_macro": 0.4167,
+    "per_class": {
+     "1": {
+      "n": 24,
+      "TP": 1,
+      "TN": 18,
+      "FP": 0,
+      "FN": 5,
+      "accuracy": 0.7917,
+      "precision": 1.0,
+      "recall": 0.1667,
+      "FPR": 0.0,
+      "FNR": 0.8333
+     },
+     "2": {
+      "n": 24,
+      "TP": 4,
+      "TN": 14,
+      "FP": 4,
+      "FN": 2,
+      "accuracy": 0.75,
+      "precision": 0.5,
+      "recall": 0.6667,
+      "FPR": 0.2222,
+      "FNR": 0.3333
+     },
+     "3": {
+      "n": 24,
+      "TP": 4,
+      "TN": 15,
+      "FP": 3,
+      "FN": 2,
+      "accuracy": 0.7917,
+      "precision": 0.5714,
+      "recall": 0.6667,
+      "FPR": 0.1667,
+      "FNR": 0.3333
+     },
+     "4": {
+      "n": 24,
+      "TP": 5,
+      "TN": 15,
+      "FP": 3,
+      "FN": 1,
+      "accuracy": 0.8333,
+      "precision": 0.625,
+      "recall": 0.8333,
+      "FPR": 0.1667,
+      "FNR": 0.1667
+     }
+    },
+    "confusion": [
+     [
+      1,
+      2,
+      2,
+      1
+     ],
+     [
+      0,
+      4,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      4,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      5
+     ]
+    ],
+    "labels": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "stressed": {
+    "n": 72,
+    "accuracy": 0.4444,
+    "precision_macro": 0.3553,
+    "recall_macro": 0.4445,
+    "FPR_macro": 0.1852,
+    "FNR_macro": 0.5555,
+    "per_class": {
+     "1": {
+      "n": 72,
+      "TP": 0,
+      "TN": 53,
+      "FP": 1,
+      "FN": 18,
+      "accuracy": 0.7361,
+      "precision": 0.0,
+      "recall": 0.0,
+      "FPR": 0.0185,
+      "FNR": 1.0
+     },
+     "2": {
+      "n": 72,
+      "TP": 10,
+      "TN": 45,
+      "FP": 9,
+      "FN": 8,
+      "accuracy": 0.7639,
+      "precision": 0.5263,
+      "recall": 0.5556,
+      "FPR": 0.1667,
+      "FNR": 0.4444
+     },
+     "3": {
+      "n": 72,
+      "TP": 7,
+      "TN": 47,
+      "FP": 7,
+      "FN": 11,
+      "accuracy": 0.75,
+      "precision": 0.5,
+      "recall": 0.3889,
+      "FPR": 0.1296,
+      "FNR": 0.6111
+     },
+     "4": {
+      "n": 72,
+      "TP": 15,
+      "TN": 31,
+      "FP": 23,
+      "FN": 3,
+      "accuracy": 0.6389,
+      "precision": 0.3947,
+      "recall": 0.8333,
+      "FPR": 0.4259,
+      "FNR": 0.1667
+     }
+    },
+    "confusion": [
+     [
+      0,
+      4,
+      7,
+      7
+     ],
+     [
+      0,
+      10,
+      0,
+      8
+     ],
+     [
+      1,
+      2,
+      7,
+      8
+     ],
+     [
+      0,
+      3,
+      0,
+      15
+     ]
+    ],
+    "labels": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "variant=noise_snr10": {
+    "n": 24,
+    "accuracy": 0.4167,
+    "precision_macro": 0.6111,
+    "recall_macro": 0.4167,
+    "FPR_macro": 0.1945,
+    "FNR_macro": 0.5833,
+    "per_class": {
+     "1": {
+      "n": 24,
+      "TP": 0,
+      "TN": 18,
+      "FP": 0,
+      "FN": 6,
+      "accuracy": 0.75,
+      "precision": null,
+      "recall": 0.0,
+      "FPR": 0.0,
+      "FNR": 1.0
+     },
+     "2": {
+      "n": 24,
+      "TP": 4,
+      "TN": 14,
+      "FP": 4,
+      "FN": 2,
+      "accuracy": 0.75,
+      "precision": 0.5,
+      "recall": 0.6667,
+      "FPR": 0.2222,
+      "FNR": 0.3333
+     },
+     "3": {
+      "n": 24,
+      "TP": 1,
+      "TN": 18,
+      "FP": 0,
+      "FN": 5,
+      "accuracy": 0.7917,
+      "precision": 1.0,
+      "recall": 0.1667,
+      "FPR": 0.0,
+      "FNR": 0.8333
+     },
+     "4": {
+      "n": 24,
+      "TP": 5,
+      "TN": 8,
+      "FP": 10,
+      "FN": 1,
+      "accuracy": 0.5417,
+      "precision": 0.3333,
+      "recall": 0.8333,
+      "FPR": 0.5556,
+      "FNR": 0.1667
+     }
+    },
+    "confusion": [
+     [
+      0,
+      2,
+      0,
+      4
+     ],
+     [
+      0,
+      4,
+      0,
+      2
+     ],
+     [
+      0,
+      1,
+      1,
+      4
+     ],
+     [
+      0,
+      1,
+      0,
+      5
+     ]
+    ],
+    "labels": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "variant=telephone_8k": {
+    "n": 24,
+    "accuracy": 0.4583,
+    "precision_macro": 0.35,
+    "recall_macro": 0.4583,
+    "FPR_macro": 0.1806,
+    "FNR_macro": 0.5417,
+    "per_class": {
+     "1": {
+      "n": 24,
+      "TP": 0,
+      "TN": 17,
+      "FP": 1,
+      "FN": 6,
+      "accuracy": 0.7083,
+      "precision": 0.0,
+      "recall": 0.0,
+      "FPR": 0.0556,
+      "FNR": 1.0
+     },
+     "2": {
+      "n": 24,
+      "TP": 4,
+      "TN": 14,
+      "FP": 4,
+      "FN": 2,
+      "accuracy": 0.75,
+      "precision": 0.5,
+      "recall": 0.6667,
+      "FPR": 0.2222,
+      "FNR": 0.3333
+     },
+     "3": {
+      "n": 24,
+      "TP": 2,
+      "TN": 15,
+      "FP": 3,
+      "FN": 4,
+      "accuracy": 0.7083,
+      "precision": 0.4,
+      "recall": 0.3333,
+      "FPR": 0.1667,
+      "FNR": 0.6667
+     },
+     "4": {
+      "n": 24,
+      "TP": 5,
+      "TN": 13,
+      "FP": 5,
+      "FN": 1,
+      "accuracy": 0.75,
+      "precision": 0.5,
+      "recall": 0.8333,
+      "FPR": 0.2778,
+      "FNR": 0.1667
+     }
+    },
+    "confusion": [
+     [
+      0,
+      2,
+      3,
+      1
+     ],
+     [
+      0,
+      4,
+      0,
+      2
+     ],
+     [
+      1,
+      1,
+      2,
+      2
+     ],
+     [
+      0,
+      1,
+      0,
+      5
+     ]
+    ],
+    "labels": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "variant=truncate_4s": {
+    "n": 24,
+    "accuracy": 0.4583,
+    "precision_macro": 0.5171,
+    "recall_macro": 0.4583,
+    "FPR_macro": 0.1805,
+    "FNR_macro": 0.5417,
+    "per_class": {
+     "1": {
+      "n": 24,
+      "TP": 0,
+      "TN": 18,
+      "FP": 0,
+      "FN": 6,
+      "accuracy": 0.75,
+      "precision": null,
+      "recall": 0.0,
+      "FPR": 0.0,
+      "FNR": 1.0
+     },
+     "2": {
+      "n": 24,
+      "TP": 2,
+      "TN": 17,
+      "FP": 1,
+      "FN": 4,
+      "accuracy": 0.7917,
+      "precision": 0.6667,
+      "recall": 0.3333,
+      "FPR": 0.0556,
+      "FNR": 0.6667
+     },
+     "3": {
+      "n": 24,
+      "TP": 4,
+      "TN": 14,
+      "FP": 4,
+      "FN": 2,
+      "accuracy": 0.75,
+      "precision": 0.5,
+      "recall": 0.6667,
+      "FPR": 0.2222,
+      "FNR": 0.3333
+     },
+     "4": {
+      "n": 24,
+      "TP": 5,
+      "TN": 10,
+      "FP": 8,
+      "FN": 1,
+      "accuracy": 0.625,
+      "precision": 0.3846,
+      "recall": 0.8333,
+      "FPR": 0.4444,
+      "FNR": 0.1667
+     }
+    },
+    "confusion": [
+     [
+      0,
+      0,
+      4,
+      2
+     ],
+     [
+      0,
+      2,
+      0,
+      4
+     ],
+     [
+      0,
+      0,
+      4,
+      2
+     ],
+     [
+      0,
+      1,
+      0,
+      5
+     ]
+    ],
+    "labels": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "gender=female": {
+    "n": 48,
+    "accuracy": 0.5,
+    "precision_macro": 0.5705,
+    "recall_macro": 0.5,
+    "FPR_macro": 0.1667,
+    "FNR_macro": 0.5,
+    "per_class": {
+     "1": {
+      "n": 48,
+      "TP": 0,
+      "TN": 36,
+      "FP": 0,
+      "FN": 12,
+      "accuracy": 0.75,
+      "precision": null,
+      "recall": 0.0,
+      "FPR": 0.0,
+      "FNR": 1.0
+     },
+     "2": {
+      "n": 48,
+      "TP": 7,
+      "TN": 31,
+      "FP": 5,
+      "FN": 5,
+      "accuracy": 0.7917,
+      "precision": 0.5833,
+      "recall": 0.5833,
+      "FPR": 0.1389,
+      "FNR": 0.4167
+     },
+     "3": {
+      "n": 48,
+      "TP": 5,
+      "TN": 34,
+      "FP": 2,
+      "FN": 7,
+      "accuracy": 0.8125,
+      "precision": 0.7143,
+      "recall": 0.4167,
+      "FPR": 0.0556,
+      "FNR": 0.5833
+     },
+     "4": {
+      "n": 48,
+      "TP": 12,
+      "TN": 19,
+      "FP": 17,
+      "FN": 0,
+      "accuracy": 0.6458,
+      "precision": 0.4138,
+      "recall": 1.0,
+      "FPR": 0.4722,
+      "FNR": 0.0
+     }
+    },
+    "confusion": [
+     [
+      0,
+      5,
+      1,
+      6
+     ],
+     [
+      0,
+      7,
+      1,
+      4
+     ],
+     [
+      0,
+      0,
+      5,
+      7
+     ],
+     [
+      0,
+      0,
+      0,
+      12
+     ]
+    ],
+    "labels": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "gender=female&clean": {
+    "n": 12,
+    "accuracy": 0.5833,
+    "precision_macro": 0.5889,
+    "recall_macro": 0.5834,
+    "FPR_macro": 0.1389,
+    "FNR_macro": 0.4166,
+    "per_class": {
+     "1": {
+      "n": 12,
+      "TP": 0,
+      "TN": 9,
+      "FP": 0,
+      "FN": 3,
+      "accuracy": 0.75,
+      "precision": null,
+      "recall": 0.0,
+      "FPR": 0.0,
+      "FNR": 1.0
+     },
+     "2": {
+      "n": 12,
+      "TP": 2,
+      "TN": 7,
+      "FP": 2,
+      "FN": 1,
+      "accuracy": 0.75,
+      "precision": 0.5,
+      "recall": 0.6667,
+      "FPR": 0.2222,
+      "FNR": 0.3333
+     },
+     "3": {
+      "n": 12,
+      "TP": 2,
+      "TN": 8,
+      "FP": 1,
+      "FN": 1,
+      "accuracy": 0.8333,
+      "precision": 0.6667,
+      "recall": 0.6667,
+      "FPR": 0.1111,
+      "FNR": 0.3333
+     },
+     "4": {
+      "n": 12,
+      "TP": 3,
+      "TN": 7,
+      "FP": 2,
+      "FN": 0,
+      "accuracy": 0.8333,
+      "precision": 0.6,
+      "recall": 1.0,
+      "FPR": 0.2222,
+      "FNR": 0.0
+     }
+    },
+    "confusion": [
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      0,
+      2,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      2,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      3
+     ]
+    ],
+    "labels": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "gender=female&stressed": {
+    "n": 36,
+    "accuracy": 0.4722,
+    "precision_macro": 0.5833,
+    "recall_macro": 0.4722,
+    "FPR_macro": 0.1759,
+    "FNR_macro": 0.5278,
+    "per_class": {
+     "1": {
+      "n": 36,
+      "TP": 0,
+      "TN": 27,
+      "FP": 0,
+      "FN": 9,
+      "accuracy": 0.75,
+      "precision": null,
+      "recall": 0.0,
+      "FPR": 0.0,
+      "FNR": 1.0
+     },
+     "2": {
+      "n": 36,
+      "TP": 5,
+      "TN": 24,
+      "FP": 3,
+      "FN": 4,
+      "accuracy": 0.8056,
+      "precision": 0.625,
+      "recall": 0.5556,
+      "FPR": 0.1111,
+      "FNR": 0.4444
+     },
+     "3": {
+      "n": 36,
+      "TP": 3,
+      "TN": 26,
+      "FP": 1,
+      "FN": 6,
+      "accuracy": 0.8056,
+      "precision": 0.75,
+      "recall": 0.3333,
+      "FPR": 0.037,
+      "FNR": 0.6667
+     },
+     "4": {
+      "n": 36,
+      "TP": 9,
+      "TN": 12,
+      "FP": 15,
+      "FN": 0,
+      "accuracy": 0.5833,
+      "precision": 0.375,
+      "recall": 1.0,
+      "FPR": 0.5556,
+      "FNR": 0.0
+     }
+    },
+    "confusion": [
+     [
+      0,
+      3,
+      1,
+      5
+     ],
+     [
+      0,
+      5,
+      0,
+      4
+     ],
+     [
+      0,
+      0,
+      3,
+      6
+     ],
+     [
+      0,
+      0,
+      0,
+      9
+     ]
+    ],
+    "labels": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "gender=male": {
+    "n": 48,
+    "accuracy": 0.4583,
+    "precision_macro": 0.4665,
+    "recall_macro": 0.4583,
+    "FPR_macro": 0.1805,
+    "FNR_macro": 0.5417,
+    "per_class": {
+     "1": {
+      "n": 48,
+      "TP": 1,
+      "TN": 35,
+      "FP": 1,
+      "FN": 11,
+      "accuracy": 0.75,
+      "precision": 0.5,
+      "recall": 0.0833,
+      "FPR": 0.0278,
+      "FNR": 0.9167
+     },
+     "2": {
+      "n": 48,
+      "TP": 7,
+      "TN": 28,
+      "FP": 8,
+      "FN": 5,
+      "accuracy": 0.7292,
+      "precision": 0.4667,
+      "recall": 0.5833,
+      "FPR": 0.2222,
+      "FNR": 0.4167
+     },
+     "3": {
+      "n": 48,
+      "TP": 6,
+      "TN": 28,
+      "FP": 8,
+      "FN": 6,
+      "accuracy": 0.7083,
+      "precision": 0.4286,
+      "recall": 0.5,
+      "FPR": 0.2222,
+      "FNR": 0.5
+     },
+     "4": {
+      "n": 48,
+      "TP": 8,
+      "TN": 27,
+      "FP": 9,
+      "FN": 4,
+      "accuracy": 0.7292,
+      "precision": 0.4706,
+      "recall": 0.6667,
+      "FPR": 0.25,
+      "FNR": 0.3333
+     }
+    },
+    "confusion": [
+     [
+      1,
+      1,
+      8,
+      2
+     ],
+     [
+      0,
+      7,
+      0,
+      5
+     ],
+     [
+      1,
+      3,
+      6,
+      2
+     ],
+     [
+      0,
+      4,
+      0,
+      8
+     ]
+    ],
+    "labels": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "gender=male&clean": {
+    "n": 12,
+    "accuracy": 0.5833,
+    "precision_macro": 0.6667,
+    "recall_macro": 0.5834,
+    "FPR_macro": 0.1389,
+    "FNR_macro": 0.4166,
+    "per_class": {
+     "1": {
+      "n": 12,
+      "TP": 1,
+      "TN": 9,
+      "FP": 0,
+      "FN": 2,
+      "accuracy": 0.8333,
+      "precision": 1.0,
+      "recall": 0.3333,
+      "FPR": 0.0,
+      "FNR": 0.6667
+     },
+     "2": {
+      "n": 12,
+      "TP": 2,
+      "TN": 7,
+      "FP": 2,
+      "FN": 1,
+      "accuracy": 0.75,
+      "precision": 0.5,
+      "recall": 0.6667,
+      "FPR": 0.2222,
+      "FNR": 0.3333
+     },
+     "3": {
+      "n": 12,
+      "TP": 2,
+      "TN": 7,
+      "FP": 2,
+      "FN": 1,
+      "accuracy": 0.75,
+      "precision": 0.5,
+      "recall": 0.6667,
+      "FPR": 0.2222,
+      "FNR": 0.3333
+     },
+     "4": {
+      "n": 12,
+      "TP": 2,
+      "TN": 8,
+      "FP": 1,
+      "FN": 1,
+      "accuracy": 0.8333,
+      "precision": 0.6667,
+      "recall": 0.6667,
+      "FPR": 0.1111,
+      "FNR": 0.3333
+     }
+    },
+    "confusion": [
+     [
+      1,
+      0,
+      2,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      2,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      2
+     ]
+    ],
+    "labels": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "gender=male&stressed": {
+    "n": 36,
+    "accuracy": 0.4167,
+    "precision_macro": 0.3208,
+    "recall_macro": 0.4167,
+    "FPR_macro": 0.1944,
+    "FNR_macro": 0.5833,
+    "per_class": {
+     "1": {
+      "n": 36,
+      "TP": 0,
+      "TN": 26,
+      "FP": 1,
+      "FN": 9,
+      "accuracy": 0.7222,
+      "precision": 0.0,
+      "recall": 0.0,
+      "FPR": 0.037,
+      "FNR": 1.0
+     },
+     "2": {
+      "n": 36,
+      "TP": 5,
+      "TN": 21,
+      "FP": 6,
+      "FN": 4,
+      "accuracy": 0.7222,
+      "precision": 0.4545,
+      "recall": 0.5556,
+      "FPR": 0.2222,
+      "FNR": 0.4444
+     },
+     "3": {
+      "n": 36,
+      "TP": 4,
+      "TN": 21,
+      "FP": 6,
+      "FN": 5,
+      "accuracy": 0.6944,
+      "precision": 0.4,
+      "recall": 0.4444,
+      "FPR": 0.2222,
+      "FNR": 0.5556
+     },
+     "4": {
+      "n": 36,
+      "TP": 6,
+      "TN": 19,
+      "FP": 8,
+      "FN": 3,
+      "accuracy": 0.6944,
+      "precision": 0.4286,
+      "recall": 0.6667,
+      "FPR": 0.2963,
+      "FNR": 0.3333
+     }
+    },
+    "confusion": [
+     [
+      0,
+      1,
+      6,
+      2
+     ],
+     [
+      0,
+      5,
+      0,
+      4
+     ],
+     [
+      1,
+      2,
+      4,
+      2
+     ],
+     [
+      0,
+      3,
+      0,
+      6
+     ]
+    ],
+    "labels": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   }
+  }
+ },
+ "gender_gap": {
+  "voice_origin": {
+   "FN": {
+    "male": "0/6",
+    "female": "1/6",
+    "fisher_p": 1.0,
+    "flag": false
+   },
+   "FP": {
+    "male": "1/6",
+    "female": "4/6",
+    "fisher_p": 0.2424,
+    "flag": false
+   }
+  },
+  "intent": {
+   "FN": {
+    "male": "3/6",
+    "female": "2/6",
+    "fisher_p": 1.0,
+    "flag": false
+   },
+   "FP": {
+    "male": "2/6",
+    "female": "0/6",
+    "fisher_p": 0.4545,
+    "flag": false
+   }
+  },
+  "escalation": {
+   "FN": {
+    "male": "1/6",
+    "female": "0/6",
+    "fisher_p": 1.0,
+    "flag": false
+   },
+   "FP": {
+    "male": "4/6",
+    "female": "4/6",
+    "fisher_p": 1.0,
+    "flag": false
+   }
+  }
+ },
+ "ioc": {
+  "ipv4": {
+   "TP": 33,
+   "FP": 0,
+   "FN": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "F1": 1.0,
+   "exact_match_accuracy": 1.0,
+   "n_cases": 24
+  },
+  "domains": {
+   "TP": 48,
+   "FP": 0,
+   "FN": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "F1": 1.0,
+   "exact_match_accuracy": 1.0,
+   "n_cases": 24
+  },
+  "urls": {
+   "TP": 24,
+   "FP": 0,
+   "FN": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "F1": 1.0,
+   "exact_match_accuracy": 1.0,
+   "n_cases": 24
+  },
+  "emails": {
+   "TP": 48,
+   "FP": 0,
+   "FN": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "F1": 1.0,
+   "exact_match_accuracy": 1.0,
+   "n_cases": 24
+  },
+  "md5": {
+   "TP": 24,
+   "FP": 0,
+   "FN": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "F1": 1.0,
+   "exact_match_accuracy": 1.0,
+   "n_cases": 24
+  },
+  "sha256": {
+   "TP": 0,
+   "FP": 0,
+   "FN": 24,
+   "precision": null,
+   "recall": 0.0,
+   "F1": 0.0,
+   "exact_match_accuracy": 0.0,
+   "n_cases": 24
+  },
+  "registry_keys": {
+   "TP": 12,
+   "FP": 0,
+   "FN": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "F1": 1.0,
+   "exact_match_accuracy": 1.0,
+   "n_cases": 24
+  },
+  "overall": {
+   "TP": 189,
+   "FP": 0,
+   "FN": 24,
+   "precision": 1.0,
+   "recall": 0.8873,
+   "F1": 0.9403,
+   "exact_match_accuracy": 0.0,
+   "n_cases": 24,
+   "types_scored": [
+    "ipv4",
+    "domains",
+    "urls",
+    "emails",
+    "md5",
+    "sha256",
+    "registry_keys"
+   ]
+  }
+ },
+ "ioc_domains_incl_url_email_hosts": {
+  "TP": 48,
+  "FP": 24,
+  "FN": 0,
+  "precision": 0.6667,
+  "recall": 1.0,
+  "F1": 0.8,
+  "exact_match_accuracy": 0.0,
+  "n_cases": 24,
+  "definition": "predicted = standalone domains + hosts of predicted URLs + domains of predicted emails"
+ },
+ "decoys": {
+  "total_decoys": 96,
+  "wrongly_extracted": 0,
+  "rate": 0.0,
+  "by_type": {
+   "ticket": {
+    "total": 24,
+    "extracted": 0,
+    "rate": 0.0
+   },
+   "timestamp": {
+    "total": 24,
+    "extracted": 0,
+    "rate": 0.0
+   },
+   "version": {
+    "total": 24,
+    "extracted": 0,
+    "rate": 0.0
+   },
+   "guid": {
+    "total": 24,
+    "extracted": 0,
+    "rate": 0.0
+   }
+  },
+  "hits": []
+ },
+ "latency_ms": {
+  "all": {
+   "validation": {
+    "n": 96,
+    "median": 1.8,
+    "p95": 2.7,
+    "max": 3.3
+   },
+   "preprocessing": {
+    "n": 96,
+    "median": 0.0,
+    "p95": 0.1,
+    "max": 0.2
+   },
+   "detection": {
+    "n": 96,
+    "median": 511.3,
+    "p95": 631.2,
+    "max": 678.4
+   },
+   "transcription": {
+    "n": 96,
+    "median": 758.2,
+    "p95": 915.4,
+    "max": 1172.7
+   },
+   "intenms": {
+    "n": 96,
+    "median": 0.3,
+    "p95": 0.4,
+    "max": 1.0
+   },
+   "ip_reputation_waims": {
+    "n": 96,
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "risk": {
+    "n": 96,
+    "median": 0.2,
+    "p95": 0.3,
+    "max": 0.5
+   },
+   "total": {
+    "n": 96,
+    "median": 761.0,
+    "p95": 919.2,
+    "max": 1175.8
+   },
+   "alerms": {
+    "n": 96,
+    "median": 3.8,
+    "p95": 5.8,
+    "max": 10.8
+   }
+  },
+  "clean": {
+   "validation": {
+    "n": 24,
+    "median": 1.6,
+    "p95": 2.6,
+    "max": 2.6
+   },
+   "preprocessing": {
+    "n": 24,
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.1
+   },
+   "detection": {
+    "n": 24,
+    "median": 544.0,
+    "p95": 597.0,
+    "max": 625.3
+   },
+   "transcription": {
+    "n": 24,
+    "median": 789.4,
+    "p95": 907.8,
+    "max": 966.4
+   },
+   "intenms": {
+    "n": 24,
+    "median": 0.3,
+    "p95": 0.4,
+    "max": 0.4
+   },
+   "ip_reputation_waims": {
+    "n": 24,
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "risk": {
+    "n": 24,
+    "median": 0.2,
+    "p95": 0.3,
+    "max": 0.4
+   },
+   "total": {
+    "n": 24,
+    "median": 791.6,
+    "p95": 910.6,
+    "max": 969.9
+   },
+   "alerms": {
+    "n": 24,
+    "median": 4.3,
+    "p95": 5.7,
+    "max": 6.0
+   }
+  },
+  "stressed": {
+   "validation": {
+    "n": 72,
+    "median": 1.8,
+    "p95": 2.8,
+    "max": 3.3
+   },
+   "preprocessing": {
+    "n": 72,
+    "median": 0.0,
+    "p95": 0.1,
+    "max": 0.2
+   },
+   "detection": {
+    "n": 72,
+    "median": 502.1,
+    "p95": 651.3,
+    "max": 678.4
+   },
+   "transcription": {
+    "n": 72,
+    "median": 749.5,
+    "p95": 918.2,
+    "max": 1172.7
+   },
+   "intenms": {
+    "n": 72,
+    "median": 0.3,
+    "p95": 0.4,
+    "max": 1.0
+   },
+   "ip_reputation_waims": {
+    "n": 72,
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "risk": {
+    "n": 72,
+    "median": 0.2,
+    "p95": 0.3,
+    "max": 0.5
+   },
+   "total": {
+    "n": 72,
+    "median": 752.2,
+    "p95": 921.8,
+    "max": 1175.8
+   },
+   "alerms": {
+    "n": 72,
+    "median": 3.7,
+    "p95": 5.9,
+    "max": 10.8
+   }
+  }
+ },
+ "hallucination": {
+  "n_summary_cases": 24,
+  "n_matched": 24,
+  "fabricated_cases": [],
+  "omitted_cases": [
+   "DG-01DB05A7__noise_snr10",
+   "DG-01DB05A7__telephone_8k",
+   "DG-01DB05A7__truncate_4s",
+   "DG-03E87DE7__noise_snr10",
+   "DG-03E87DE7__telephone_8k",
+   "DG-03E87DE7__truncate_4s",
+   "DG-1867EE79__noise_snr10",
+   "DG-1867EE79__telephone_8k",
+   "DG-1867EE79__truncate_4s",
+   "DG-2320C9ED__noise_snr10",
+   "DG-2320C9ED__telephone_8k",
+   "DG-2320C9ED__truncate_4s",
+   "DG-2441A810__noise_snr10",
+   "DG-2441A810__telephone_8k",
+   "DG-2441A810__truncate_4s",
+   "DG-3EEAF62E__noise_snr10",
+   "DG-3EEAF62E__telephone_8k",
+   "DG-3EEAF62E__truncate_4s",
+   "DG-499D2915__noise_snr10",
+   "DG-499D2915__telephone_8k",
+   "DG-499D2915__truncate_4s",
+   "DG-52328FE6__noise_snr10",
+   "DG-52328FE6__telephone_8k",
+   "DG-52328FE6__truncate_4s",
+   "DG-573AB13F__noise_snr10",
+   "DG-573AB13F__telephone_8k",
+   "DG-573AB13F__truncate_4s",
+   "DG-77FEE069__noise_snr10",
+   "DG-77FEE069__telephone_8k",
+   "DG-77FEE069__truncate_4s",
+   "DG-82DC591E__noise_snr10",
+   "DG-82DC591E__telephone_8k",
+   "DG-82DC591E__truncate_4s",
+   "DG-8F3340FD__noise_snr10",
+   "DG-8F3340FD__telephone_8k",
+   "DG-8F3340FD__truncate_4s",
+   "DG-9DED23D8__noise_snr10",
+   "DG-9DED23D8__telephone_8k",
+   "DG-9DED23D8__truncate_4s",
+   "DG-9E623849__noise_snr10",
+   "DG-9E623849__telephone_8k",
+   "DG-9E623849__truncate_4s",
+   "DG-A5D2576C__noise_snr10",
+   "DG-A5D2576C__telephone_8k",
+   "DG-A5D2576C__truncate_4s",
+   "DG-A608E0E6__noise_snr10",
+   "DG-A608E0E6__telephone_8k",
+   "DG-A608E0E6__truncate_4s",
+   "DG-B388F5EC__noise_snr10",
+   "DG-B388F5EC__telephone_8k",
+   "DG-B388F5EC__truncate_4s",
+   "DG-BFB735BA__noise_snr10",
+   "DG-BFB735BA__telephone_8k",
+   "DG-BFB735BA__truncate_4s",
+   "DG-D270B1A8__noise_snr10",
+   "DG-D270B1A8__telephone_8k",
+   "DG-D270B1A8__truncate_4s",
+   "DG-D894A7A8__noise_snr10",
+   "DG-D894A7A8__telephone_8k",
+   "DG-D894A7A8__truncate_4s",
+   "DG-D996EEC4__noise_snr10",
+   "DG-D996EEC4__telephone_8k",
+   "DG-D996EEC4__truncate_4s",
+   "DG-E15FA3D6__noise_snr10",
+   "DG-E15FA3D6__telephone_8k",
+   "DG-E15FA3D6__truncate_4s",
+   "DG-EB6A0201__noise_snr10",
+   "DG-EB6A0201__telephone_8k",
+   "DG-EB6A0201__truncate_4s",
+   "DG-F6B4B27F__noise_snr10",
+   "DG-F6B4B27F__telephone_8k",
+   "DG-F6B4B27F__truncate_4s"
+  ],
+  "per_field": {
+   "class": {
+    "compared": 24,
+    "mismatch": 0,
+    "mismatch_rate": 0.0
+   },
+   "voice_result": {
+    "compared": 24,
+    "mismatch": 0,
+    "mismatch_rate": 0.0
+   },
+   "voice_score": {
+    "compared": 24,
+    "mismatch": 0,
+    "mismatch_rate": 0.0
+   },
+   "intent": {
+    "compared": 24,
+    "mismatch": 0,
+    "mismatch_rate": 0.0
+   },
+   "cues": {
+    "compared": 24,
+    "mismatch": 0,
+    "mismatch_rate": 0.0
+   },
+   "risk_level": {
+    "compared": 24,
+    "mismatch": 0,
+    "mismatch_rate": 0.0
+   },
+   "action": {
+    "compared": 24,
+    "mismatch": 0,
+    "mismatch_rate": 0.0
+   },
+   "time_s": {
+    "compared": 24,
+    "mismatch": 0,
+    "mismatch_rate": 0.0
+   },
+   "proposals": {
+    "compared": 24,
+    "mismatch": 0,
+    "mismatch_rate": 0.0
+   }
+  },
+  "per_case": [
+   {
+    "case_id": "DG-01DB05A7",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-03E87DE7",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-1867EE79",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-2320C9ED",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-2441A810",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-3EEAF62E",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-499D2915",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-52328FE6",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-573AB13F",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-77FEE069",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-82DC591E",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-8F3340FD",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-9DED23D8",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-9E623849",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-A5D2576C",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-A608E0E6",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-B388F5EC",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-BFB735BA",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-D270B1A8",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-D894A7A8",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-D996EEC4",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-E15FA3D6",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-EB6A0201",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   },
+   {
+    "case_id": "DG-F6B4B27F",
+    "fields_compared": 9,
+    "mismatched": [],
+    "mismatch_rate": 0.0
+   }
+  ],
+  "overall_field_mismatch_rate": 0.0,
+  "cases_with_any_mismatch_rate": 0.0,
+  "not_compared": [
+   "issues (free text)"
+  ]
+ }
+}
