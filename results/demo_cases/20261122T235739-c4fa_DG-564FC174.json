@@ -1,0 +1,81 @@
+{
+ "run_id": "20261122T235739-c4fa",
+ "case_id": "DG-564FC174",
+ "received_utc": "2026-11-22T23:57:39+00:00",
+ "alert": {
+  "source_sha256": "9e2eeffae1491a6d59698fe8bb5e6db4b262088c72d457847833e954d16291c7",
+  "fields": {
+   "ticket_id": "DG-564FC174",
+   "timestamp": null,
+   "claimed_employee": null,
+   "request_type": null,
+   "claimed_role": "manager",
+   "privileged_request": true,
+   "source_ip": null,
+   "callback_number": null,
+   "caller_email": null,
+   "audio_sha256": null,
+   "voip_source_ip": null
+  },
+  "issues": [
+   "context from CSV row (fields not in the CSV are reported missing)",
+   "timestamp: missing",
+   "claimed_employee: missing",
+   "request_type: unknown value 'account unlock'",
+   "source_ip: missing",
+   "callback_number: missing",
+   "caller_email: missing",
+   "audio_sha256: missing"
+  ],
+  "iocs": {
+   "ipv4": [],
+   "invalid_ipv4": [],
+   "emails": [],
+   "phones": [],
+   "sha256": [],
+   "urls": []
+  },
+  "junk_lines": 0,
+  "ip_class": null,
+  "voip_ip_status": "missing",
+  "context_valid": false,
+  "context_errors": [
+   "request_type missing/invalid"
+  ],
+  "clip_id": "DG-564FC174",
+  "notes_present": false
+ },
+ "audio_sha256": "a9c2d1e604906ac3ded4795ab21d380e0bc432ff6050ab6b473ffcd66f69943b",
+ "risk_level": 3,
+ "risk_name": "HIGH",
+ "action": "Escalate case and evidence to a SOC analyst; authentication waits for analyst review.",
+ "voice_band": "human",
+ "spoof_softmax": 0.329,
+ "intent_label": "suspicious",
+ "cue_labels": [],
+ "rules_fired": [
+  "R-FC-INTENT",
+  "R-FC-CTX"
+ ],
+ "fail_closed": true,
+ "provisional": true,
+ "stage_ms": {
+  "validation": 4.9,
+  "transcription": 719.7,
+  "preprocessing": 0.0,
+  "detection": 516.6,
+  "intent": 0.0,
+  "risk_scoring": 0.2,
+  "classification_total": 725.5,
+  "alert": 2.1
+ },
+ "startup_ms": 2112.0,
+ "ip_reputation": {},
+ "mitigations": [
+  "ACT-564FC174-TKT-58CE"
+ ],
+ "mitigations_skipped": [
+  "SUSPEND_AUTH: claimed employee missing/invalid; analyst must identify account",
+  "BLOCK_IP: source IP missing or malformed"
+ ]
+}

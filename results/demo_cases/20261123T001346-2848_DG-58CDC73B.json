@@ -1,0 +1,99 @@
+{
+ "run_id": "20261123T001346-2848",
+ "case_id": "DG-58CDC73B",
+ "received_utc": "2026-11-23T00:13:46+00:00",
+ "alert": {
+  "source_sha256": "726c5ca8bd2beb245d2d09b023d6f9a0a28177c50aa05b22bac83cd1c0bd5f07",
+  "fields": {
+   "ticket_id": "DG-58CDC73B",
+   "timestamp": null,
+   "claimed_employee": null,
+   "request_type": "mfa_reset",
+   "claimed_role": "executive",
+   "privileged_request": true,
+   "source_ip": null,
+   "callback_number": null,
+   "caller_email": null,
+   "audio_sha256": null,
+   "voip_source_ip": "185.220.101.1"
+  },
+  "issues": [
+   "context from CSV row (fields not in the CSV are reported missing)",
+   "timestamp: missing",
+   "claimed_employee: missing",
+   "source_ip: missing",
+   "callback_number: missing",
+   "caller_email: missing",
+   "audio_sha256: missing"
+  ],
+  "iocs": {
+   "ipv4": [
+    {
+     "ip": "185.220.101.1",
+     "class": "global"
+    }
+   ],
+   "invalid_ipv4": [],
+   "emails": [],
+   "phones": [],
+   "sha256": [],
+   "urls": []
+  },
+  "junk_lines": 0,
+  "ip_class": null,
+  "voip_ip_status": "ok",
+  "context_valid": true,
+  "context_errors": [],
+  "clip_id": "DG-58CDC73B",
+  "notes_present": false
+ },
+ "audio_sha256": "9035e8db9f08242f458cea916739772dae011707639aaf8a075b6c3b8c37e5ab",
+ "risk_level": 4,
+ "risk_name": "CRITICAL",
+ "action": "HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.",
+ "voice_band": "AI-moderate",
+ "spoof_softmax": 0.9998,
+ "intent_label": "adversarial",
+ "cue_labels": [
+  "authority",
+  "urgency_scarcity",
+  "sensitive_request_spoken"
+ ],
+ "rules_fired": [
+  "R-AIM-ADV-HR",
+  "R-IP-HIGH"
+ ],
+ "fail_closed": false,
+ "provisional": true,
+ "stage_ms": {
+  "validation": 7.2,
+  "transcription": 691.2,
+  "preprocessing": 0.0,
+  "detection": 423.8,
+  "intent": 0.4,
+  "ip_reputation_wait": 0.0,
+  "risk_scoring": 0.4,
+  "classification_total": 699.8,
+  "alert": 3.4
+ },
+ "startup_ms": 2223.0,
+ "ip_reputation": {
+  "ip": "185.220.101.1",
+  "status": "checked",
+  "abuse_confidence_score": 100,
+  "is_tor": true,
+  "country_code": "DE",
+  "usage_type": "University/College/School",
+  "total_reports": 483,
+  "detail": null,
+  "cached": true,
+  "checked_utc": "2026-11-23T00:13:39+00:00"
+ },
+ "mitigations": [
+  "ACT-58CDC73B-TKT-88AD",
+  "ACT-58CDC73B-BLK-21A7"
+ ],
+ "mitigations_skipped": [
+  "SUSPEND_AUTH: claimed employee missing/invalid; analyst must identify account"
+ ]
+}

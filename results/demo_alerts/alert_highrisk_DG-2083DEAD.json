@@ -1,0 +1,13 @@
+{
+  "clip_id": "DG-2083DEAD",
+  "ticket_id": "HD-2026-10422",
+  "timestamp": "2026-11-21T14:11:47Z",
+  "claimed_employee": "Morgan Ellis",
+  "request_type": "MFA reset",
+  "claimed_role": "executive",
+  "privileged_request": true,
+  "source_ip": "203.0.113.77",
+  "callback_number": "+1 (555) 0199-001",
+  "caller_email": "m.ellis@apex-regional-secure.example",
+  "audio_sha256": "7c739d61cbdc0319287c6cd23e696334dd4b149526197f43da6a595c3b4ff39e"
+}

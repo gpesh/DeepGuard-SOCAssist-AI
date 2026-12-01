@@ -1,0 +1,71 @@
+{
+ "run_id": "20261122T232136-93ae",
+ "case_id": "DG-731EC7D8",
+ "received_utc": "2026-11-22T23:21:36+00:00",
+ "alert": {
+  "source_sha256": "72e6346de68fed5912beeabaf8da72b5f8d712fa4d6a3c84538bd3f70828e395",
+  "fields": {
+   "ticket_id": "DG-731EC7D8",
+   "timestamp": null,
+   "claimed_employee": null,
+   "request_type": "password_reset",
+   "claimed_role": "employee",
+   "privileged_request": false,
+   "source_ip": null,
+   "callback_number": null,
+   "caller_email": null,
+   "audio_sha256": null
+  },
+  "issues": [
+   "timestamp: missing",
+   "claimed_employee: missing",
+   "source_ip: missing",
+   "callback_number: missing",
+   "caller_email: missing",
+   "audio_sha256: missing"
+  ],
+  "iocs": {
+   "ipv4": [],
+   "invalid_ipv4": [],
+   "emails": [],
+   "phones": [],
+   "sha256": [],
+   "urls": []
+  },
+  "junk_lines": 0,
+  "ip_class": null,
+  "context_valid": true,
+  "context_errors": [],
+  "clip_id": "DG-731EC7D8",
+  "notes_present": false
+ },
+ "audio_sha256": "0e7c1a4140e90b0f8b24534bfd64fc67954e2bc1bd03340a4b4e4cd8523c74ff",
+ "risk_level": 3,
+ "risk_name": "HIGH",
+ "action": "Escalate case and evidence to a SOC analyst; authentication waits for analyst review.",
+ "voice_band": "AI-moderate",
+ "spoof_softmax": 0.9972,
+ "intent_label": "suspicious",
+ "cue_labels": [],
+ "rules_fired": [],
+ "fail_closed": false,
+ "provisional": true,
+ "stage_ms": {
+  "validation": 5.9,
+  "transcription": 772.5,
+  "preprocessing": 0.0,
+  "detection": 466.0,
+  "intent": 0.3,
+  "risk_scoring": 0.3,
+  "classification_total": 779.7,
+  "alert": 1.9
+ },
+ "startup_ms": 2524.0,
+ "mitigations": [
+  "ACT-731EC7D8-TKT-A7B6"
+ ],
+ "mitigations_skipped": [
+  "SUSPEND_AUTH: claimed employee missing/invalid; analyst must identify account",
+  "BLOCK_IP: source IP missing or malformed"
+ ]
+}

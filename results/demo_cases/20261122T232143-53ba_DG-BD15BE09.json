@@ -1,0 +1,68 @@
+{
+ "run_id": "20261122T232143-53ba",
+ "case_id": "DG-BD15BE09",
+ "received_utc": "2026-11-22T23:21:43+00:00",
+ "alert": {
+  "source_sha256": "90e1573996b36455354f4136a4cbb46448ecbc5cff9b9c61c6f575c7450f48bb",
+  "fields": {
+   "ticket_id": "DG-BD15BE09",
+   "timestamp": null,
+   "claimed_employee": null,
+   "request_type": "privileged_access",
+   "claimed_role": "manager",
+   "privileged_request": true,
+   "source_ip": null,
+   "callback_number": null,
+   "caller_email": null,
+   "audio_sha256": null
+  },
+  "issues": [
+   "timestamp: missing",
+   "claimed_employee: missing",
+   "source_ip: missing",
+   "callback_number: missing",
+   "caller_email: missing",
+   "audio_sha256: missing"
+  ],
+  "iocs": {
+   "ipv4": [],
+   "invalid_ipv4": [],
+   "emails": [],
+   "phones": [],
+   "sha256": [],
+   "urls": []
+  },
+  "junk_lines": 0,
+  "ip_class": null,
+  "context_valid": true,
+  "context_errors": [],
+  "clip_id": "DG-BD15BE09",
+  "notes_present": false
+ },
+ "audio_sha256": "c11722e75730df4b000e7167f7e2556782390889dfeeaaa3b072ce0cf23a3e89",
+ "risk_level": 2,
+ "risk_name": "MODERATE",
+ "action": "Recommend additional verification (MFA push); do not fail the request.",
+ "voice_band": "human",
+ "spoof_softmax": 0.0002,
+ "intent_label": "suspicious",
+ "cue_labels": [
+  "urgency_scarcity"
+ ],
+ "rules_fired": [],
+ "fail_closed": false,
+ "provisional": true,
+ "stage_ms": {
+  "validation": 4.0,
+  "transcription": 658.0,
+  "preprocessing": 0.0,
+  "detection": 439.8,
+  "intent": 0.2,
+  "risk_scoring": 0.3,
+  "classification_total": 663.1,
+  "alert": 2.3
+ },
+ "startup_ms": 2279.4,
+ "mitigations": [],
+ "mitigations_skipped": []
+}

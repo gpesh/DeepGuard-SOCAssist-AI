@@ -1,0 +1,9 @@
+clip_id,filename,request_type,claimed_role,privileged_request
+DG-731EC7D8,DG-731EC7D8.wav,password reset,employee,no
+DG-48AFCB41,DG-48AFCB41.wav,MFA reset,employee,yes
+DG-A250D6C6,DG-A250D6C6.wav,password reset,employee,no
+DG-2083DEAD,DG-2083DEAD.wav,MFA reset,executive,yes
+DG-39758E8C,DG-39758E8C.wav,MFA reset,employee,yes
+DG-BD15BE09,DG-BD15BE09.wav,privileged access,manager,yes
+DG-38048978,DG-38048978.wav,MFA reset,employee,yes
+DG-11F155B4,DG-11F155B4.wav,password reset,employee,no

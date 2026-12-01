@@ -1,0 +1,9 @@
+clip_id,request_type,claimed_role,privileged_request,voip_source_ip
+DG-1049383A,payment change,manager,yes,185.220.101.1
+DG-539A762E,password reset,executive,yes,185.220.101.1
+DG-62A7C747,privileged access,employee,yes,185.220.101.1
+DG-73503204,privileged access,manager,yes,185.220.101.1
+DG-20C92F20,password reset,employee,yes,185.220.101.1
+DG-D763FFDB,MFA reset,executive,yes,185.220.101.1
+DG-0142465B,privileged access,employee,yes,185.220.101.1
+DG-859E67FA,MFA reset,employee,yes,185.220.101.1

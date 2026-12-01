@@ -1,0 +1,95 @@
+{
+ "run_id": "20261123T040052-2ab4",
+ "case_id": "DG-FBCD999E",
+ "received_utc": "2026-11-23T04:00:52+00:00",
+ "alert": {
+  "source_sha256": "7dbd6a2d78ee6c59d811bac0dfe859f06e6c4586a98cd3d9e56f0f591f00e175",
+  "fields": {
+   "ticket_id": "DG-FBCD999E",
+   "timestamp": null,
+   "claimed_employee": null,
+   "request_type": "payment_change",
+   "claimed_role": "executive",
+   "privileged_request": true,
+   "source_ip": null,
+   "callback_number": null,
+   "caller_email": null,
+   "audio_sha256": null,
+   "voip_source_ip": "8.8.8.8"
+  },
+  "issues": [
+   "context from CSV row (fields not in the CSV are reported missing)",
+   "timestamp: missing",
+   "claimed_employee: missing",
+   "source_ip: missing",
+   "callback_number: missing",
+   "caller_email: missing",
+   "audio_sha256: missing"
+  ],
+  "iocs": {
+   "ipv4": [
+    {
+     "ip": "8.8.8.8",
+     "class": "global"
+    }
+   ],
+   "invalid_ipv4": [],
+   "emails": [],
+   "phones": [],
+   "sha256": [],
+   "urls": []
+  },
+  "junk_lines": 0,
+  "ip_class": null,
+  "voip_ip_status": "ok",
+  "context_valid": true,
+  "context_errors": [],
+  "clip_id": "DG-FBCD999E",
+  "notes_present": false
+ },
+ "audio_sha256": "af80dcf53bd4edad32f59775835f1b9e9d7672922cfa09374fcb42eab0b94c80",
+ "risk_level": 3,
+ "risk_name": "HIGH",
+ "action": "Escalate case and evidence to a SOC analyst; authentication waits for analyst review.",
+ "voice_band": "AI-moderate",
+ "spoof_softmax": 0.9506,
+ "intent_label": "suspicious",
+ "cue_labels": [
+  "authority",
+  "sensitive_request_spoken"
+ ],
+ "rules_fired": [],
+ "fail_closed": false,
+ "provisional": true,
+ "stage_ms": {
+  "validation": 7.6,
+  "transcription": 685.1,
+  "preprocessing": 0.0,
+  "detection": 432.4,
+  "intent": 0.2,
+  "ip_reputation_wait": 0.0,
+  "risk_scoring": 0.3,
+  "classification_total": 693.6,
+  "alert": 2.0
+ },
+ "startup_ms": 2056.1,
+ "ip_reputation": {
+  "ip": "8.8.8.8",
+  "status": "checked",
+  "abuse_confidence_score": 0,
+  "is_tor": false,
+  "country_code": "US",
+  "usage_type": "Content Delivery Network",
+  "total_reports": 216,
+  "detail": null,
+  "cached": true,
+  "checked_utc": "2026-11-22T23:55:47+00:00"
+ },
+ "mitigations": [
+  "ACT-FBCD999E-TKT-6E0D",
+  "ACT-FBCD999E-BLK-A231"
+ ],
+ "mitigations_skipped": [
+  "SUSPEND_AUTH: claimed employee missing/invalid; analyst must identify account"
+ ]
+}

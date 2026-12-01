@@ -1,0 +1,81 @@
+{
+ "run_id": "20261122T235751-980f",
+ "case_id": "DG-6FC3D709",
+ "received_utc": "2026-11-22T23:57:51+00:00",
+ "alert": {
+  "source_sha256": "57f3e1da169c9c86ad01ed220bc8ebd632d5d529ca87662cc0a995a53c6592d3",
+  "fields": {
+   "ticket_id": "DG-6FC3D709",
+   "timestamp": null,
+   "claimed_employee": null,
+   "request_type": null,
+   "claimed_role": "manager",
+   "privileged_request": true,
+   "source_ip": null,
+   "callback_number": null,
+   "caller_email": null,
+   "audio_sha256": null,
+   "voip_source_ip": null
+  },
+  "issues": [
+   "context from CSV row (fields not in the CSV are reported missing)",
+   "timestamp: missing",
+   "claimed_employee: missing",
+   "request_type: unknown value 'device registration'",
+   "source_ip: missing",
+   "callback_number: missing",
+   "caller_email: missing",
+   "audio_sha256: missing"
+  ],
+  "iocs": {
+   "ipv4": [],
+   "invalid_ipv4": [],
+   "emails": [],
+   "phones": [],
+   "sha256": [],
+   "urls": []
+  },
+  "junk_lines": 0,
+  "ip_class": null,
+  "voip_ip_status": "missing",
+  "context_valid": false,
+  "context_errors": [
+   "request_type missing/invalid"
+  ],
+  "clip_id": "DG-6FC3D709",
+  "notes_present": false
+ },
+ "audio_sha256": "e4683f559ced44f81803a0508156d5745ec4cc1f7940e99b5f249b21a5cf3013",
+ "risk_level": 3,
+ "risk_name": "HIGH",
+ "action": "Escalate case and evidence to a SOC analyst; authentication waits for analyst review.",
+ "voice_band": "AI-moderate",
+ "spoof_softmax": 0.9254,
+ "intent_label": "suspicious",
+ "cue_labels": [],
+ "rules_fired": [
+  "R-FC-INTENT",
+  "R-FC-CTX"
+ ],
+ "fail_closed": true,
+ "provisional": true,
+ "stage_ms": {
+  "validation": 7.8,
+  "transcription": 914.7,
+  "preprocessing": 0.0,
+  "detection": 551.6,
+  "intent": 0.0,
+  "risk_scoring": 0.3,
+  "classification_total": 923.5,
+  "alert": 2.9
+ },
+ "startup_ms": 2501.9,
+ "ip_reputation": {},
+ "mitigations": [
+  "ACT-6FC3D709-TKT-C9D2"
+ ],
+ "mitigations_skipped": [
+  "SUSPEND_AUTH: claimed employee missing/invalid; analyst must identify account",
+  "BLOCK_IP: source IP missing or malformed"
+ ]
+}

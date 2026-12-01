@@ -1,0 +1,77 @@
+{
+ "run_id": "20261122T232121-a5ca",
+ "case_id": "DG-2083DEAD",
+ "received_utc": "2026-11-22T23:21:21+00:00",
+ "alert": {
+  "source_sha256": "003c486121fb8eec00d16a8dc61e0d22f2a90554ebc2d1a1f0e0e7ef462c1345",
+  "fields": {
+   "ticket_id": "DG-2083DEAD",
+   "timestamp": null,
+   "claimed_employee": null,
+   "request_type": "mfa_reset",
+   "claimed_role": "executive",
+   "privileged_request": true,
+   "source_ip": null,
+   "callback_number": null,
+   "caller_email": null,
+   "audio_sha256": null
+  },
+  "issues": [
+   "timestamp: missing",
+   "claimed_employee: missing",
+   "source_ip: missing",
+   "callback_number: missing",
+   "caller_email: missing",
+   "audio_sha256: missing"
+  ],
+  "iocs": {
+   "ipv4": [],
+   "invalid_ipv4": [],
+   "emails": [],
+   "phones": [],
+   "sha256": [],
+   "urls": []
+  },
+  "junk_lines": 0,
+  "ip_class": null,
+  "context_valid": true,
+  "context_errors": [],
+  "clip_id": "DG-2083DEAD",
+  "notes_present": false
+ },
+ "audio_sha256": "7c739d61cbdc0319287c6cd23e696334dd4b149526197f43da6a595c3b4ff39e",
+ "risk_level": 3,
+ "risk_name": "HIGH",
+ "action": "Escalate case and evidence to a SOC analyst; authentication waits for analyst review.",
+ "voice_band": "human",
+ "spoof_softmax": 0.0001,
+ "intent_label": "adversarial",
+ "cue_labels": [
+  "authority",
+  "urgency_scarcity",
+  "sensitive_request_spoken"
+ ],
+ "rules_fired": [
+  "R-H-ADV"
+ ],
+ "fail_closed": false,
+ "provisional": true,
+ "stage_ms": {
+  "validation": 6.7,
+  "transcription": 737.7,
+  "preprocessing": 0.0,
+  "detection": 474.8,
+  "intent": 0.3,
+  "risk_scoring": 0.4,
+  "classification_total": 746.0,
+  "alert": 3.2
+ },
+ "startup_ms": 2527.7,
+ "mitigations": [
+  "ACT-2083DEAD-TKT-2F32"
+ ],
+ "mitigations_skipped": [
+  "SUSPEND_AUTH: claimed employee missing/invalid; analyst must identify account",
+  "BLOCK_IP: source IP missing or malformed"
+ ]
+}

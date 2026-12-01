@@ -1,0 +1,9 @@
+clip_id,request_type,claimed_role,privileged_request,voip_source_ip
+DG-FBCD999E,payment change,executive,yes,8.8.8.8
+DG-B3E4C987,privileged access,manager,yes,8.8.8.8
+DG-26B42819,password reset,executive,no,8.8.8.8
+DG-47DE8D04,MFA reset,employee,no,8.8.8.8
+DG-89FAAE5E,password reset,employee,no,8.8.8.8
+DG-E5826DC5,general,employee,no,8.8.8.8
+DG-54358DCA,payment change,manager,yes,8.8.8.8
+DG-9E8E3573,general,employee,no,8.8.8.8

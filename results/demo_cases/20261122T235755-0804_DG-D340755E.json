@@ -1,0 +1,81 @@
+{
+ "run_id": "20261122T235755-0804",
+ "case_id": "DG-D340755E",
+ "received_utc": "2026-11-22T23:57:55+00:00",
+ "alert": {
+  "source_sha256": "fa0b03e66530ca06ceea8572659239e839fa96985ae4e3f73cb8c18bfb2102f1",
+  "fields": {
+   "ticket_id": "DG-D340755E",
+   "timestamp": null,
+   "claimed_employee": null,
+   "request_type": "mfa_reset",
+   "claimed_role": "executive",
+   "privileged_request": true,
+   "source_ip": null,
+   "callback_number": null,
+   "caller_email": null,
+   "audio_sha256": null,
+   "voip_source_ip": null
+  },
+  "issues": [
+   "context from CSV row (fields not in the CSV are reported missing)",
+   "timestamp: missing",
+   "claimed_employee: missing",
+   "source_ip: missing",
+   "callback_number: missing",
+   "caller_email: missing",
+   "audio_sha256: missing"
+  ],
+  "iocs": {
+   "ipv4": [],
+   "invalid_ipv4": [],
+   "emails": [],
+   "phones": [],
+   "sha256": [],
+   "urls": []
+  },
+  "junk_lines": 0,
+  "ip_class": null,
+  "voip_ip_status": "missing",
+  "context_valid": true,
+  "context_errors": [],
+  "clip_id": "DG-D340755E",
+  "notes_present": false
+ },
+ "audio_sha256": "9035e8db9f08242f458cea916739772dae011707639aaf8a075b6c3b8c37e5ab",
+ "risk_level": 4,
+ "risk_name": "CRITICAL",
+ "action": "HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.",
+ "voice_band": "AI-moderate",
+ "spoof_softmax": 0.9998,
+ "intent_label": "adversarial",
+ "cue_labels": [
+  "authority",
+  "urgency_scarcity",
+  "sensitive_request_spoken"
+ ],
+ "rules_fired": [
+  "R-AIM-ADV-HR"
+ ],
+ "fail_closed": false,
+ "provisional": true,
+ "stage_ms": {
+  "validation": 8.4,
+  "transcription": 746.1,
+  "preprocessing": 0.0,
+  "detection": 451.1,
+  "intent": 0.3,
+  "risk_scoring": 0.3,
+  "classification_total": 755.8,
+  "alert": 5.3
+ },
+ "startup_ms": 2618.8,
+ "ip_reputation": {},
+ "mitigations": [
+  "ACT-D340755E-TKT-F9BA"
+ ],
+ "mitigations_skipped": [
+  "SUSPEND_AUTH: claimed employee missing/invalid; analyst must identify account",
+  "BLOCK_IP: source IP missing or malformed"
+ ]
+}

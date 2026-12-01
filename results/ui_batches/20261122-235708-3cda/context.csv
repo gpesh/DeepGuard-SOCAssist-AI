@@ -1,0 +1,9 @@
+clip_id,filename,request_type,claimed_role,privileged_request
+DG-6D96861E,DG-6D96861E.wav,device registration,director,yes
+DG-46C07EC4,DG-46C07EC4.wav,MFA reset,employee,yes
+DG-D340755E,DG-D340755E.wav,MFA reset,executive,yes
+DG-564FC174,DG-564FC174.wav,account unlock,manager,yes
+DG-F6EE07FC,DG-F6EE07FC.wav,MFA reset,employee,yes
+DG-6FC3D709,DG-6FC3D709.wav,device registration,manager,yes
+DG-09F634DD,DG-09F634DD.wav,account unlock,employee,yes
+DG-65FB78E7,DG-65FB78E7.wav,password reset,executive,yes

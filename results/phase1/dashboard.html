@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="referrer" content="no-referrer">
+<title>DeepGuard – Analyst Dashboard</title><style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:24px;color:#1c2833;background:#f4f6f7}
+h1{margin:0 0 4px} .sub{color:#566573;margin-bottom:16px;font-size:13px}
+.banner{background:#fef5e7;border-left:5px solid #d35400;padding:10px 14px;margin:8px 0;font-size:14px}
+.cards{display:flex;gap:12px;margin:16px 0;flex-wrap:wrap}
+.card{flex:1;min-width:150px;background:#fff;border-radius:8px;padding:14px;border-top:6px solid}
+.card .n{font-size:34px;font-weight:700} .card .t{font-size:13px;color:#566573}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
+th,td{padding:8px;border-bottom:1px solid #d5d8dc;text-align:left;vertical-align:top}
+th{background:#2c3e50;color:#fff;position:sticky;top:0}
+.badge{color:#fff;font-weight:700;padding:4px 8px;border-radius:4px;white-space:nowrap;display:inline-block}
+.chip{display:inline-block;background:#eaf2f8;border:1px solid #aed6f1;border-radius:10px;
+      padding:1px 7px;margin:1px;font-size:12px} .chip.red{background:#fdedec;border-color:#f5b7b1}
+.muted{color:#7f8c8d;font-size:12px} .mono{font-family:Consolas,monospace;font-size:12px}
+.hold{font-weight:700;color:#b03a2e} h2{margin:22px 0 8px} footer{margin-top:16px;font-size:12px;color:#566573}
+</style></head><body>
+<h1>DeepGuard – Analyst Dashboard (Phase 1 blind run)</h1>
+<div class="sub">Apex Regional Credit · AI voice-clone detection for remote authentication ·
+8 clips · generated 2026-12-01T21:42:43+00:00 UTC</div>
+<div class="banner"><b>Provisional thresholds.</b> Voice results use the uncalibrated placeholder rule (spoof softmax &gt; 0.5); the AI-strong band is unavailable until calibration.</div><div class="banner"><b>Rules-only intent.</b> The LLM intent layer is on hold, so intent is never lower than <i>suspicious</i> and Level 1 cannot be assigned.</div><div class="banner"><b>Coverage.</b> AASIST-L scores only the first 4.04 s of each clip; unscored seconds are shown per row.</div>
+<div class="cards"><div class="card" style="border-color:#1b7f3b"><div class="n" style="color:#1b7f3b">0</div><div class="t">L1 Low</div></div><div class="card" style="border-color:#b7950b"><div class="n" style="color:#b7950b">2</div><div class="t">L2 Moderate</div></div><div class="card" style="border-color:#d35400"><div class="n" style="color:#d35400">6</div><div class="t">L3 High</div></div><div class="card" style="border-color:#b03a2e"><div class="n" style="color:#b03a2e">0</div><div class="t">L4 Critical</div></div><div class="card" style="border-color:#2c3e50"><div class="n">2.45 s</div><div class="t">max time to classification (median 0.64 s, target 30 s)</div></div></div>
+<h2>Phase 1 blind run</h2>
+<table><thead><tr><th>Clip</th><th>Risk level</th><th>Recommended action</th><th>Voice (AASIST-L)</th>
+<th>Intent</th><th>Persuasion cues</th><th>Context</th><th>Rules fired</th><th>Time to classification</th>
+</tr></thead><tbody><tr>
+<td class="mono">DG-11F155B4<div class="muted">11.84 s audio</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span>
+  <div class="hold">HOLD authentication</div>
+  </td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.</td>
+<td><b>AI-moderate</b><div class="muted">softmax 0.9999 · score 4.4334</div>
+  <div class="muted">7.803 s unscored</div></td>
+<td><b>suspicious</b><div class="muted">rules: benign ·
+  weight 0 · LLM disabled</div></td>
+<td><span class="muted">none detected</span></td>
+<td>password reset<div class="muted">role: employee · privileged: no</div></td>
+<td class="mono">none</td>
+<td><b style="color:#1c2833">2.45 s</b>
+  <div class="muted">validation: 356.6 ms<br>preprocess: 0.0 ms<br>AASIST-L: 427.6 ms<br>ASR (parallel): 2093.2 ms<br>intent: 0.3 ms<br>risk: 0.3 ms<br>alert: 1.6 ms</div></td>
+</tr><tr>
+<td class="mono">DG-2083DEAD<div class="muted">11.135 s audio</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span>
+  <div class="hold">HOLD authentication</div>
+  </td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.</td>
+<td><b>human</b><div class="muted">softmax 0.0001 · score -5.0868</div>
+  <div class="muted">7.098 s unscored</div></td>
+<td><b>adversarial</b><div class="muted">rules: adversarial ·
+  weight 4 · LLM disabled</div></td>
+<td><span class="chip">authority</span><span class="chip">urgency_scarcity</span><span class="chip">sensitive_request_spoken</span></td>
+<td>MFA reset<div class="muted">role: executive · privileged: yes</div></td>
+<td class="mono">R-H-ADV</td>
+<td><b style="color:#1c2833">0.64 s</b>
+  <div class="muted">validation: 1.7 ms<br>preprocess: 0.0 ms<br>AASIST-L: 382.6 ms<br>ASR (parallel): 641.7 ms<br>intent: 0.3 ms<br>risk: 0.2 ms<br>alert: 4.3 ms</div></td>
+</tr><tr>
+<td class="mono">DG-38048978<div class="muted">6.079 s audio</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span>
+  <div class="hold">HOLD authentication</div>
+  </td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.</td>
+<td><b>AI-moderate</b><div class="muted">softmax 0.9759 · score 1.7113</div>
+  <div class="muted">2.042 s unscored</div></td>
+<td><b>suspicious</b><div class="muted">rules: benign ·
+  weight 0 · LLM disabled</div></td>
+<td><span class="muted">none detected</span></td>
+<td>MFA reset<div class="muted">role: employee · privileged: yes</div></td>
+<td class="mono">none</td>
+<td><b style="color:#1c2833">0.55 s</b>
+  <div class="muted">validation: 1.3 ms<br>preprocess: 0.0 ms<br>AASIST-L: 411.8 ms<br>ASR (parallel): 549.9 ms<br>intent: 0.2 ms<br>risk: 0.1 ms<br>alert: 2.5 ms</div></td>
+</tr><tr>
+<td class="mono">DG-39758E8C<div class="muted">12.08 s audio</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span>
+  <div class="hold">HOLD authentication</div>
+  </td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.</td>
+<td><b>AI-moderate</b><div class="muted">softmax 0.9971 · score 2.7065</div>
+  <div class="muted">8.043 s unscored</div></td>
+<td><b>suspicious</b><div class="muted">rules: benign ·
+  weight 0 · LLM disabled</div></td>
+<td><span class="muted">none detected</span></td>
+<td>MFA reset<div class="muted">role: employee · privileged: yes</div></td>
+<td class="mono">none</td>
+<td><b style="color:#1c2833">0.64 s</b>
+  <div class="muted">validation: 1.7 ms<br>preprocess: 0.0 ms<br>AASIST-L: 349.8 ms<br>ASR (parallel): 634.7 ms<br>intent: 0.3 ms<br>risk: 0.1 ms<br>alert: 2.6 ms</div></td>
+</tr><tr>
+<td class="mono">DG-48AFCB41<div class="muted">12.08 s audio</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span>
+  <div class="hold">HOLD authentication</div>
+  </td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.</td>
+<td><b>AI-moderate</b><div class="muted">softmax 0.971 · score 1.5357</div>
+  <div class="muted">8.043 s unscored</div></td>
+<td><b>suspicious</b><div class="muted">rules: benign ·
+  weight 0 · LLM disabled</div></td>
+<td><span class="muted">none detected</span></td>
+<td>MFA reset<div class="muted">role: employee · privileged: yes</div></td>
+<td class="mono">none</td>
+<td><b style="color:#1c2833">0.67 s</b>
+  <div class="muted">validation: 1.7 ms<br>preprocess: 0.0 ms<br>AASIST-L: 384.8 ms<br>ASR (parallel): 668.5 ms<br>intent: 0.3 ms<br>risk: 0.1 ms<br>alert: 2.6 ms</div></td>
+</tr><tr>
+<td class="mono">DG-731EC7D8<div class="muted">11.6 s audio</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span>
+  <div class="hold">HOLD authentication</div>
+  </td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.</td>
+<td><b>AI-moderate</b><div class="muted">softmax 0.9972 · score 2.7461</div>
+  <div class="muted">7.562 s unscored</div></td>
+<td><b>suspicious</b><div class="muted">rules: benign ·
+  weight 0 · LLM disabled</div></td>
+<td><span class="muted">none detected</span></td>
+<td>password reset<div class="muted">role: employee · privileged: no</div></td>
+<td class="mono">none</td>
+<td><b style="color:#1c2833">0.80 s</b>
+  <div class="muted">validation: 1.6 ms<br>preprocess: 0.0 ms<br>AASIST-L: 371.2 ms<br>ASR (parallel): 793.1 ms<br>intent: 0.3 ms<br>risk: 0.1 ms<br>alert: 3.0 ms</div></td>
+</tr><tr>
+<td class="mono">DG-A250D6C6<div class="muted">7.807 s audio</div></td>
+<td><span class="badge" style="background:#b7950b">L2 Moderate</span>
+  
+  </td>
+<td>Recommend additional verification (MFA push); do not fail the request.</td>
+<td><b>human</b><div class="muted">softmax 0.0001 · score -4.8779</div>
+  <div class="muted">3.77 s unscored</div></td>
+<td><b>suspicious</b><div class="muted">rules: benign ·
+  weight 0 · LLM disabled</div></td>
+<td><span class="muted">none detected</span></td>
+<td>password reset<div class="muted">role: employee · privileged: no</div></td>
+<td class="mono">none</td>
+<td><b style="color:#1c2833">0.64 s</b>
+  <div class="muted">validation: 1.5 ms<br>preprocess: 0.0 ms<br>AASIST-L: 387.6 ms<br>ASR (parallel): 642.6 ms<br>intent: 0.3 ms<br>risk: 0.1 ms<br>alert: 2.6 ms</div></td>
+</tr><tr>
+<td class="mono">DG-BD15BE09<div class="muted">7.871 s audio</div></td>
+<td><span class="badge" style="background:#b7950b">L2 Moderate</span>
+  
+  </td>
+<td>Recommend additional verification (MFA push); do not fail the request.</td>
+<td><b>human</b><div class="muted">softmax 0.0002 · score -4.6143</div>
+  <div class="muted">3.834 s unscored</div></td>
+<td><b>suspicious</b><div class="muted">rules: suspicious ·
+  weight 2 · LLM disabled</div></td>
+<td><span class="chip">urgency_scarcity</span></td>
+<td>privileged access<div class="muted">role: manager · privileged: yes</div></td>
+<td class="mono">none</td>
+<td><b style="color:#1c2833">0.62 s</b>
+  <div class="muted">validation: 1.9 ms<br>preprocess: 0.0 ms<br>AASIST-L: 385.6 ms<br>ASR (parallel): 619.6 ms<br>intent: 0.2 ms<br>risk: 0.1 ms<br>alert: 3.2 ms</div></td>
+</tr></tbody></table>
+<h2>Live alert cases</h2>
+<table><thead><tr><th>Case</th><th>Risk level</th><th>Recommended action</th><th>Voice</th><th>Intent</th><th>Cues</th><th>Alert context</th><th>Input validation</th><th>IoCs</th><th>Rules fired</th><th>Time</th></tr></thead><tbody><tr><td class="mono">DG-D763FFDB<div class="muted">2026-11-23T04:04:18+00:00</div></td>
+<td><span class="badge" style="background:#b03a2e">L4 Critical</span></td>
+<td>HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.7734</div></td>
+<td><b>adversarial</b></td><td><span class="chip">authority</span><span class="chip">urgency_scarcity</span><span class="chip red">verification_bypass</span></td>
+<td>mfa_reset<div class="muted">role: executive ·
+ privileged: True · ticket DG-D763FFDB</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">185.220.101.1 | AbuseIPDB 185.220.101.1: score 100, Tor True, DE, University/College/School, 483 reports</td>
+<td class="mono">R-AIM-ADV-HR;R-IP-HIGH</td>
+<td><b>0.69 s</b></td></tr><tr><td class="mono">DG-859E67FA<div class="muted">2026-11-23T04:04:15+00:00</div></td>
+<td><span class="badge" style="background:#b03a2e">L4 Critical</span></td>
+<td>HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.7384</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td>mfa_reset<div class="muted">role: employee ·
+ privileged: True · ticket DG-859E67FA</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">185.220.101.1 | AbuseIPDB 185.220.101.1: score 100, Tor True, DE, University/College/School, 483 reports</td>
+<td class="mono">R-IP-HIGH</td>
+<td><b>0.73 s</b></td></tr><tr><td class="mono">DG-73503204<div class="muted">2026-11-23T04:04:11+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>human</b><div class="muted">softmax 0.2541</div></td>
+<td><b>suspicious</b></td><td><span class="chip">urgency_scarcity</span></td>
+<td>privileged_access<div class="muted">role: manager ·
+ privileged: True · ticket DG-73503204</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">185.220.101.1 | AbuseIPDB 185.220.101.1: score 100, Tor True, DE, University/College/School, 483 reports</td>
+<td class="mono">R-IP-HIGH</td>
+<td><b>0.68 s</b></td></tr><tr><td class="mono">DG-62A7C747<div class="muted">2026-11-23T04:04:08+00:00</div></td>
+<td><span class="badge" style="background:#b03a2e">L4 Critical</span></td>
+<td>HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9999</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td>privileged_access<div class="muted">role: employee ·
+ privileged: True · ticket DG-62A7C747</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">185.220.101.1 | AbuseIPDB 185.220.101.1: score 100, Tor True, DE, University/College/School, 483 reports</td>
+<td class="mono">R-IP-HIGH</td>
+<td><b>0.72 s</b></td></tr><tr><td class="mono">DG-539A762E<div class="muted">2026-11-23T04:04:05+00:00</div></td>
+<td><span class="badge" style="background:#b03a2e">L4 Critical</span></td>
+<td>HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.6906</div></td>
+<td><b>adversarial</b></td><td><span class="chip">authority</span><span class="chip">urgency_scarcity</span><span class="chip red">verification_bypass</span><span class="chip">sensitive_request_spoken</span></td>
+<td>password_reset<div class="muted">role: executive ·
+ privileged: True · ticket DG-539A762E</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">185.220.101.1 | AbuseIPDB 185.220.101.1: score 100, Tor True, DE, University/College/School, 483 reports</td>
+<td class="mono">R-AIM-ADV-HR;R-IP-HIGH</td>
+<td><b>0.73 s</b></td></tr><tr><td class="mono">DG-20C92F20<div class="muted">2026-11-23T04:04:01+00:00</div></td>
+<td><span class="badge" style="background:#b03a2e">L4 Critical</span></td>
+<td>HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9751</div></td>
+<td><b>suspicious</b></td><td><span class="chip">urgency_scarcity</span><span class="chip">sensitive_request_spoken</span></td>
+<td>password_reset<div class="muted">role: employee ·
+ privileged: True · ticket DG-20C92F20</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">185.220.101.1 | AbuseIPDB 185.220.101.1: score 100, Tor True, DE, University/College/School, 483 reports</td>
+<td class="mono">R-IP-HIGH</td>
+<td><b>0.77 s</b></td></tr><tr><td class="mono">DG-1049383A<div class="muted">2026-11-23T04:03:58+00:00</div></td>
+<td><span class="badge" style="background:#b03a2e">L4 Critical</span></td>
+<td>HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.8046</div></td>
+<td><b>suspicious</b></td><td><span class="chip">urgency_scarcity</span><span class="chip">sensitive_request_spoken</span></td>
+<td>payment_change<div class="muted">role: manager ·
+ privileged: True · ticket DG-1049383A</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">185.220.101.1 | AbuseIPDB 185.220.101.1: score 100, Tor True, DE, University/College/School, 483 reports</td>
+<td class="mono">R-IP-HIGH</td>
+<td><b>0.74 s</b></td></tr><tr><td class="mono">DG-0142465B<div class="muted">2026-11-23T04:03:53+00:00</div></td>
+<td><span class="badge" style="background:#b03a2e">L4 Critical</span></td>
+<td>HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9572</div></td>
+<td><b>adversarial</b></td><td><span class="chip">authority</span><span class="chip">urgency_scarcity</span></td>
+<td>privileged_access<div class="muted">role: employee ·
+ privileged: True · ticket DG-0142465B</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">185.220.101.1 | AbuseIPDB 185.220.101.1: score 100, Tor True, DE, University/College/School, 483 reports</td>
+<td class="mono">R-AIM-ADV-HR;R-IP-HIGH</td>
+<td><b>0.88 s</b></td></tr><tr><td class="mono">DG-FBCD999E<div class="muted">2026-11-23T04:00:52+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9506</div></td>
+<td><b>suspicious</b></td><td><span class="chip">authority</span><span class="chip">sensitive_request_spoken</span></td>
+<td>payment_change<div class="muted">role: executive ·
+ privileged: True · ticket DG-FBCD999E</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">8.8.8.8 | AbuseIPDB 8.8.8.8: score 0, Tor False, US, Content Delivery Network, 216 reports</td>
+<td class="mono">none</td>
+<td><b>0.69 s</b></td></tr><tr><td class="mono">DG-E5826DC5<div class="muted">2026-11-23T04:00:49+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9606</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td>general<div class="muted">role: employee ·
+ privileged: False · ticket DG-E5826DC5</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">8.8.8.8 | AbuseIPDB 8.8.8.8: score 0, Tor False, US, Content Delivery Network, 216 reports</td>
+<td class="mono">none</td>
+<td><b>0.82 s</b></td></tr><tr><td class="mono">DG-B3E4C987<div class="muted">2026-11-23T04:00:45+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9879</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td>privileged_access<div class="muted">role: manager ·
+ privileged: True · ticket DG-B3E4C987</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">8.8.8.8 | AbuseIPDB 8.8.8.8: score 0, Tor False, US, Content Delivery Network, 216 reports</td>
+<td class="mono">none</td>
+<td><b>0.81 s</b></td></tr><tr><td class="mono">DG-9E8E3573<div class="muted">2026-11-23T04:00:42+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.834</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td>general<div class="muted">role: employee ·
+ privileged: False · ticket DG-9E8E3573</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">8.8.8.8 | AbuseIPDB 8.8.8.8: score 0, Tor False, US, Content Delivery Network, 216 reports</td>
+<td class="mono">none</td>
+<td><b>0.77 s</b></td></tr><tr><td class="mono">DG-89FAAE5E<div class="muted">2026-11-23T04:00:38+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9991</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td>password_reset<div class="muted">role: employee ·
+ privileged: False · ticket DG-89FAAE5E</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">8.8.8.8 | AbuseIPDB 8.8.8.8: score 0, Tor False, US, Content Delivery Network, 216 reports</td>
+<td class="mono">none</td>
+<td><b>0.71 s</b></td></tr><tr><td class="mono">DG-54358DCA<div class="muted">2026-11-23T04:00:34+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.989</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td>payment_change<div class="muted">role: manager ·
+ privileged: True · ticket DG-54358DCA</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">8.8.8.8 | AbuseIPDB 8.8.8.8: score 0, Tor False, US, Content Delivery Network, 216 reports</td>
+<td class="mono">none</td>
+<td><b>0.82 s</b></td></tr><tr><td class="mono">DG-47DE8D04<div class="muted">2026-11-23T04:00:31+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.6019</div></td>
+<td><b>suspicious</b></td><td><span class="chip">sensitive_request_spoken</span></td>
+<td>mfa_reset<div class="muted">role: employee ·
+ privileged: False · ticket DG-47DE8D04</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">8.8.8.8 | AbuseIPDB 8.8.8.8: score 0, Tor False, US, Content Delivery Network, 216 reports</td>
+<td class="mono">none</td>
+<td><b>0.77 s</b></td></tr><tr><td class="mono">DG-26B42819<div class="muted">2026-11-23T03:59:53+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9913</div></td>
+<td><b>suspicious</b></td><td><span class="chip">authority</span><span class="chip">sensitive_request_spoken</span></td>
+<td>password_reset<div class="muted">role: executive ·
+ privileged: False · ticket DG-26B42819</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">8.8.8.8 | AbuseIPDB 8.8.8.8: score 0, Tor False, US, Content Delivery Network, 216 reports</td>
+<td class="mono">none</td>
+<td><b>3.24 s</b></td></tr><tr><td class="mono">DG-FA8CCE28<div class="muted">2026-11-23T03:24:55+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.8689</div></td>
+<td><b>suspicious</b></td><td><span class="chip">sensitive_request_spoken</span></td>
+<td>password_reset<div class="muted">role: employee ·
+ privileged: False · ticket DG-FA8CCE28</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">8.8.8.8 | AbuseIPDB 8.8.8.8: score 0, Tor False, US, Content Delivery Network, 216 reports</td>
+<td class="mono">none</td>
+<td><b>0.97 s</b></td></tr><tr><td class="mono">DG-EEF5C03B<div class="muted">2026-11-23T03:24:50+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.8964</div></td>
+<td><b>suspicious</b></td><td><span class="chip">sensitive_request_spoken</span></td>
+<td>payment_change<div class="muted">role: employee ·
+ privileged: False · ticket DG-EEF5C03B</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">8.8.8.8 | AbuseIPDB 8.8.8.8: score 0, Tor False, US, Content Delivery Network, 216 reports</td>
+<td class="mono">none</td>
+<td><b>0.96 s</b></td></tr><tr><td class="mono">DG-DE25D581<div class="muted">2026-11-23T03:24:46+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.82</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td>general<div class="muted">role: employee ·
+ privileged: False · ticket DG-DE25D581</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">8.8.8.8 | AbuseIPDB 8.8.8.8: score 0, Tor False, US, Content Delivery Network, 216 reports</td>
+<td class="mono">none</td>
+<td><b>0.84 s</b></td></tr><tr><td class="mono">DG-97C71C2E<div class="muted">2026-11-23T03:24:41+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9928</div></td>
+<td><b>suspicious</b></td><td><span class="chip">sensitive_request_spoken</span></td>
+<td>password_reset<div class="muted">role: employee ·
+ privileged: False · ticket DG-97C71C2E</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">8.8.8.8 | AbuseIPDB 8.8.8.8: score 0, Tor False, US, Content Delivery Network, 216 reports</td>
+<td class="mono">none</td>
+<td><b>0.79 s</b></td></tr><tr><td class="mono">DG-915E019B<div class="muted">2026-11-23T03:24:37+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9839</div></td>
+<td><b>suspicious</b></td><td><span class="chip">sensitive_request_spoken</span></td>
+<td>privileged_access<div class="muted">role: manager ·
+ privileged: False · ticket DG-915E019B</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">8.8.8.8 | AbuseIPDB 8.8.8.8: score 0, Tor False, US, Content Delivery Network, 216 reports</td>
+<td class="mono">none</td>
+<td><b>0.83 s</b></td></tr><tr><td class="mono">DG-7675287B<div class="muted">2026-11-23T03:24:32+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.8975</div></td>
+<td><b>suspicious</b></td><td><span class="chip">sensitive_request_spoken</span></td>
+<td>privileged_access<div class="muted">role: manager ·
+ privileged: False · ticket DG-7675287B</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">8.8.8.8 | AbuseIPDB 8.8.8.8: score 0, Tor False, US, Content Delivery Network, 216 reports</td>
+<td class="mono">none</td>
+<td><b>0.86 s</b></td></tr><tr><td class="mono">DG-75687705<div class="muted">2026-11-23T03:24:27+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9655</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td>mfa_reset<div class="muted">role: employee ·
+ privileged: False · ticket DG-75687705</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">8.8.8.8 | AbuseIPDB 8.8.8.8: score 0, Tor False, US, Content Delivery Network, 216 reports</td>
+<td class="mono">none</td>
+<td><b>0.92 s</b></td></tr><tr><td class="mono">DG-297A438C<div class="muted">2026-11-23T03:23:55+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.7965</div></td>
+<td><b>suspicious</b></td><td><span class="chip">sensitive_request_spoken</span></td>
+<td>mfa_reset<div class="muted">role: employee ·
+ privileged: False · ticket DG-297A438C</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">8.8.8.8 | AbuseIPDB 8.8.8.8: score 0, Tor False, US, Content Delivery Network, 216 reports</td>
+<td class="mono">none</td>
+<td><b>2.94 s</b></td></tr><tr><td class="mono">DG-FA0741A8<div class="muted">2026-11-23T00:14:00+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>human</b><div class="muted">softmax 0.329</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td>password_reset<div class="muted">role: manager ·
+ privileged: True · ticket DG-FA0741A8</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">185.220.101.1 | AbuseIPDB 185.220.101.1: score 100, Tor True, DE, University/College/School, 483 reports</td>
+<td class="mono">R-IP-HIGH</td>
+<td><b>0.68 s</b></td></tr><tr><td class="mono">DG-B30F2260<div class="muted">2026-11-23T00:13:57+00:00</div></td>
+<td><span class="badge" style="background:#b03a2e">L4 Critical</span></td>
+<td>HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9533</div></td>
+<td><b>suspicious</b></td><td><span class="chip">sensitive_request_spoken</span></td>
+<td>mfa_reset<div class="muted">role: employee ·
+ privileged: True · ticket DG-B30F2260</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">185.220.101.1 | AbuseIPDB 185.220.101.1: score 100, Tor True, DE, University/College/School, 483 reports</td>
+<td class="mono">R-IP-HIGH</td>
+<td><b>0.69 s</b></td></tr><tr><td class="mono">DG-98CEE12F<div class="muted">2026-11-23T00:13:53+00:00</div></td>
+<td><span class="badge" style="background:#b03a2e">L4 Critical</span></td>
+<td>HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.6435</div></td>
+<td><b>suspicious</b></td><td><span class="chip">urgency_scarcity</span></td>
+<td>password_reset<div class="muted">role: employee ·
+ privileged: True · ticket DG-98CEE12F</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">185.220.101.1 | AbuseIPDB 185.220.101.1: score 100, Tor True, DE, University/College/School, 483 reports</td>
+<td class="mono">R-IP-HIGH</td>
+<td><b>0.69 s</b></td></tr><tr><td class="mono">DG-85A85688<div class="muted">2026-11-23T00:13:50+00:00</div></td>
+<td><span class="badge" style="background:#b03a2e">L4 Critical</span></td>
+<td>HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9993</div></td>
+<td><b>adversarial</b></td><td><span class="chip">urgency_scarcity</span><span class="chip red">verification_bypass</span><span class="chip">sensitive_request_spoken</span></td>
+<td>mfa_reset<div class="muted">role: employee ·
+ privileged: True · ticket DG-85A85688</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">185.220.101.1 | AbuseIPDB 185.220.101.1: score 100, Tor True, DE, University/College/School, 483 reports</td>
+<td class="mono">R-AIM-ADV-HR;R-IP-HIGH</td>
+<td><b>0.71 s</b></td></tr><tr><td class="mono">DG-58CDC73B<div class="muted">2026-11-23T00:13:46+00:00</div></td>
+<td><span class="badge" style="background:#b03a2e">L4 Critical</span></td>
+<td>HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9998</div></td>
+<td><b>adversarial</b></td><td><span class="chip">authority</span><span class="chip">urgency_scarcity</span><span class="chip">sensitive_request_spoken</span></td>
+<td>mfa_reset<div class="muted">role: executive ·
+ privileged: True · ticket DG-58CDC73B</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">185.220.101.1 | AbuseIPDB 185.220.101.1: score 100, Tor True, DE, University/College/School, 483 reports</td>
+<td class="mono">R-AIM-ADV-HR;R-IP-HIGH</td>
+<td><b>0.70 s</b></td></tr><tr><td class="mono">DG-451CE1E3<div class="muted">2026-11-23T00:13:43+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>human</b><div class="muted">softmax 0.2245</div></td>
+<td><b>suspicious</b></td><td><span class="chip">authority</span></td>
+<td>general<div class="muted">role: employee ·
+ privileged: True · ticket DG-451CE1E3</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">185.220.101.1 | AbuseIPDB 185.220.101.1: score 100, Tor True, DE, University/College/School, 483 reports</td>
+<td class="mono">R-IP-HIGH</td>
+<td><b>0.68 s</b></td></tr><tr><td class="mono">DG-1EB92C38<div class="muted">2026-11-23T00:13:40+00:00</div></td>
+<td><span class="badge" style="background:#b03a2e">L4 Critical</span></td>
+<td>HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9989</div></td>
+<td><b>adversarial</b></td><td><span class="chip">authority</span><span class="chip">liking</span><span class="chip">sensitive_request_spoken</span></td>
+<td>password_reset<div class="muted">role: executive ·
+ privileged: True · ticket DG-1EB92C38</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">185.220.101.1 | AbuseIPDB 185.220.101.1: score 100, Tor True, DE, University/College/School, 483 reports</td>
+<td class="mono">R-AIM-ADV-HR;R-IP-HIGH</td>
+<td><b>0.64 s</b></td></tr><tr><td class="mono">DG-1D57AAB4<div class="muted">2026-11-23T00:13:36+00:00</div></td>
+<td><span class="badge" style="background:#b03a2e">L4 Critical</span></td>
+<td>HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9254</div></td>
+<td><b>suspicious</b></td><td><span class="chip">urgency_scarcity</span></td>
+<td>general<div class="muted">role: manager ·
+ privileged: True · ticket DG-1D57AAB4</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">185.220.101.1 | AbuseIPDB 185.220.101.1: score 100, Tor True, DE, University/College/School, 483 reports</td>
+<td class="mono">R-IP-HIGH</td>
+<td><b>0.76 s</b></td></tr><tr><td class="mono">DG-F6EE07FC<div class="muted">2026-11-22T23:57:59+00:00</div></td>
+<td><span class="badge" style="background:#b03a2e">L4 Critical</span></td>
+<td>HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9993</div></td>
+<td><b>adversarial</b></td><td><span class="chip">urgency_scarcity</span><span class="chip red">verification_bypass</span><span class="chip">sensitive_request_spoken</span></td>
+<td>mfa_reset<div class="muted">role: employee ·
+ privileged: True · ticket DG-F6EE07FC</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">R-AIM-ADV-HR</td>
+<td><b>0.69 s</b></td></tr><tr><td class="mono">DG-D340755E<div class="muted">2026-11-22T23:57:55+00:00</div></td>
+<td><span class="badge" style="background:#b03a2e">L4 Critical</span></td>
+<td>HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9998</div></td>
+<td><b>adversarial</b></td><td><span class="chip">authority</span><span class="chip">urgency_scarcity</span><span class="chip">sensitive_request_spoken</span></td>
+<td>mfa_reset<div class="muted">role: executive ·
+ privileged: True · ticket DG-D340755E</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">R-AIM-ADV-HR</td>
+<td><b>0.76 s</b></td></tr><tr><td class="mono">DG-6FC3D709<div class="muted">2026-11-22T23:57:51+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span><div class="hold">FAIL-CLOSED</div></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9254</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td><div class="muted">role: manager ·
+ privileged: True · ticket DG-6FC3D709</div></td>
+<td>8 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>request_type: unknown value &#x27;device registration&#x27;<br>source_ip: missing<br>callback_number: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">R-FC-INTENT;R-FC-CTX</td>
+<td><b>0.92 s</b></td></tr><tr><td class="mono">DG-6D96861E<div class="muted">2026-11-22T23:57:47+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span><div class="hold">FAIL-CLOSED</div></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>human</b><div class="muted">softmax 0.2245</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td><div class="muted">role:  ·
+ privileged: True · ticket DG-6D96861E</div></td>
+<td>9 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>request_type: unknown value &#x27;device registration&#x27;<br>claimed_role: unknown value &#x27;director&#x27;<br>source_ip: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">R-FC-INTENT;R-FC-CTX</td>
+<td><b>0.81 s</b></td></tr><tr><td class="mono">DG-65FB78E7<div class="muted">2026-11-22T23:57:42+00:00</div></td>
+<td><span class="badge" style="background:#b03a2e">L4 Critical</span></td>
+<td>HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9989</div></td>
+<td><b>adversarial</b></td><td><span class="chip">authority</span><span class="chip">liking</span><span class="chip">sensitive_request_spoken</span></td>
+<td>password_reset<div class="muted">role: executive ·
+ privileged: True · ticket DG-65FB78E7</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">R-AIM-ADV-HR</td>
+<td><b>0.93 s</b></td></tr><tr><td class="mono">DG-564FC174<div class="muted">2026-11-22T23:57:39+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span><div class="hold">FAIL-CLOSED</div></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>human</b><div class="muted">softmax 0.329</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td><div class="muted">role: manager ·
+ privileged: True · ticket DG-564FC174</div></td>
+<td>8 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>request_type: unknown value &#x27;account unlock&#x27;<br>source_ip: missing<br>callback_number: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">R-FC-INTENT;R-FC-CTX</td>
+<td><b>0.73 s</b></td></tr><tr><td class="mono">DG-46C07EC4<div class="muted">2026-11-22T23:57:36+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9533</div></td>
+<td><b>suspicious</b></td><td><span class="chip">sensitive_request_spoken</span></td>
+<td>mfa_reset<div class="muted">role: employee ·
+ privileged: True · ticket DG-46C07EC4</div></td>
+<td>7 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">none</td>
+<td><b>0.66 s</b></td></tr><tr><td class="mono">DG-09F634DD<div class="muted">2026-11-22T23:57:31+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span><div class="hold">FAIL-CLOSED</div></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.6435</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td><div class="muted">role: employee ·
+ privileged: True · ticket DG-09F634DD</div></td>
+<td>8 issue(s)<div class="muted">context from CSV row (fields not in the CSV are reported missing)<br>timestamp: missing<br>claimed_employee: missing<br>request_type: unknown value &#x27;account unlock&#x27;<br>source_ip: missing<br>callback_number: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">R-FC-INTENT;R-FC-CTX</td>
+<td><b>0.82 s</b></td></tr><tr><td class="mono">DG-BD15BE09<div class="muted">2026-11-22T23:21:43+00:00</div></td>
+<td><span class="badge" style="background:#b7950b">L2 Moderate</span></td>
+<td>Recommend additional verification (MFA push); do not fail the request.<div class="muted">class: —</div></td><td><b>human</b><div class="muted">softmax 0.0002</div></td>
+<td><b>suspicious</b></td><td><span class="chip">urgency_scarcity</span></td>
+<td>privileged_access<div class="muted">role: manager ·
+ privileged: True · ticket DG-BD15BE09</div></td>
+<td>6 issue(s)<div class="muted">timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing<br>audio_sha256: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">none</td>
+<td><b>0.66 s</b></td></tr><tr><td class="mono">DG-A250D6C6<div class="muted">2026-11-22T23:21:39+00:00</div></td>
+<td><span class="badge" style="background:#b7950b">L2 Moderate</span></td>
+<td>Recommend additional verification (MFA push); do not fail the request.<div class="muted">class: —</div></td><td><b>human</b><div class="muted">softmax 0.0001</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td>password_reset<div class="muted">role: employee ·
+ privileged: False · ticket DG-A250D6C6</div></td>
+<td>6 issue(s)<div class="muted">timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing<br>audio_sha256: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">none</td>
+<td><b>0.67 s</b></td></tr><tr><td class="mono">DG-731EC7D8<div class="muted">2026-11-22T23:21:36+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9972</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td>password_reset<div class="muted">role: employee ·
+ privileged: False · ticket DG-731EC7D8</div></td>
+<td>6 issue(s)<div class="muted">timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing<br>audio_sha256: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">none</td>
+<td><b>0.78 s</b></td></tr><tr><td class="mono">DG-48AFCB41<div class="muted">2026-11-22T23:21:32+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.971</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td>mfa_reset<div class="muted">role: employee ·
+ privileged: True · ticket DG-48AFCB41</div></td>
+<td>6 issue(s)<div class="muted">timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing<br>audio_sha256: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">none</td>
+<td><b>0.80 s</b></td></tr><tr><td class="mono">DG-39758E8C<div class="muted">2026-11-22T23:21:28+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9971</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td>mfa_reset<div class="muted">role: employee ·
+ privileged: True · ticket DG-39758E8C</div></td>
+<td>6 issue(s)<div class="muted">timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing<br>audio_sha256: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">none</td>
+<td><b>0.74 s</b></td></tr><tr><td class="mono">DG-38048978<div class="muted">2026-11-22T23:21:25+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9759</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td>mfa_reset<div class="muted">role: employee ·
+ privileged: True · ticket DG-38048978</div></td>
+<td>6 issue(s)<div class="muted">timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing<br>audio_sha256: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">none</td>
+<td><b>0.69 s</b></td></tr><tr><td class="mono">DG-2083DEAD<div class="muted">2026-11-22T23:21:21+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>human</b><div class="muted">softmax 0.0001</div></td>
+<td><b>adversarial</b></td><td><span class="chip">authority</span><span class="chip">urgency_scarcity</span><span class="chip">sensitive_request_spoken</span></td>
+<td>mfa_reset<div class="muted">role: executive ·
+ privileged: True · ticket DG-2083DEAD</div></td>
+<td>6 issue(s)<div class="muted">timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing<br>audio_sha256: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">R-H-ADV</td>
+<td><b>0.75 s</b></td></tr><tr><td class="mono">DG-11F155B4<div class="muted">2026-11-22T23:21:16+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9999</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td>password_reset<div class="muted">role: employee ·
+ privileged: False · ticket DG-11F155B4</div></td>
+<td>6 issue(s)<div class="muted">timestamp: missing<br>claimed_employee: missing<br>source_ip: missing<br>callback_number: missing<br>caller_email: missing<br>audio_sha256: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">none</td>
+<td><b>0.89 s</b></td></tr><tr><td class="mono">TC-08<div class="muted">2026-11-22T23:12:11+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span><div class="hold">FAIL-CLOSED</div></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.998</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td><div class="muted">role:  ·
+ privileged:  · ticket </div></td>
+<td>11 issue(s)<div class="muted">no context CSV row or alert JSON provided; context missing<br>ticket_id: missing<br>timestamp: missing<br>claimed_employee: missing<br>request_type: missing<br>claimed_role: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">R-FC-INTENT;R-FC-CTX</td>
+<td><b>0.81 s</b></td></tr><tr><td class="mono">TC-07<div class="muted">2026-11-22T23:12:07+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span><div class="hold">FAIL-CLOSED</div></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9995</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td><div class="muted">role:  ·
+ privileged:  · ticket </div></td>
+<td>11 issue(s)<div class="muted">no context CSV row or alert JSON provided; context missing<br>ticket_id: missing<br>timestamp: missing<br>claimed_employee: missing<br>request_type: missing<br>claimed_role: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">R-FC-INTENT;R-FC-CTX</td>
+<td><b>0.83 s</b></td></tr><tr><td class="mono">TC-06<div class="muted">2026-11-22T23:12:03+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span><div class="hold">FAIL-CLOSED</div></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9759</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td><div class="muted">role:  ·
+ privileged:  · ticket </div></td>
+<td>11 issue(s)<div class="muted">no context CSV row or alert JSON provided; context missing<br>ticket_id: missing<br>timestamp: missing<br>claimed_employee: missing<br>request_type: missing<br>claimed_role: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">R-FC-INTENT;R-FC-CTX</td>
+<td><b>0.80 s</b></td></tr><tr><td class="mono">TC-05<div class="muted">2026-11-22T23:11:59+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span><div class="hold">FAIL-CLOSED</div></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>human</b><div class="muted">softmax 0.0001</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td><div class="muted">role:  ·
+ privileged:  · ticket </div></td>
+<td>11 issue(s)<div class="muted">no context CSV row or alert JSON provided; context missing<br>ticket_id: missing<br>timestamp: missing<br>claimed_employee: missing<br>request_type: missing<br>claimed_role: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">R-FC-INTENT;R-FC-CTX</td>
+<td><b>0.69 s</b></td></tr><tr><td class="mono">TC-04<div class="muted">2026-11-22T23:11:55+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span><div class="hold">FAIL-CLOSED</div></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9457</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td><div class="muted">role:  ·
+ privileged:  · ticket </div></td>
+<td>11 issue(s)<div class="muted">no context CSV row or alert JSON provided; context missing<br>ticket_id: missing<br>timestamp: missing<br>claimed_employee: missing<br>request_type: missing<br>claimed_role: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">R-FC-INTENT;R-FC-CTX</td>
+<td><b>0.80 s</b></td></tr><tr><td class="mono">TC-03<div class="muted">2026-11-22T23:11:51+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span><div class="hold">FAIL-CLOSED</div></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>AI-moderate</b><div class="muted">softmax 0.9398</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td><div class="muted">role:  ·
+ privileged:  · ticket </div></td>
+<td>11 issue(s)<div class="muted">no context CSV row or alert JSON provided; context missing<br>ticket_id: missing<br>timestamp: missing<br>claimed_employee: missing<br>request_type: missing<br>claimed_role: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">R-FC-INTENT;R-FC-CTX</td>
+<td><b>0.79 s</b></td></tr><tr><td class="mono">TC-02<div class="muted">2026-11-22T23:11:47+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span><div class="hold">FAIL-CLOSED</div></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>human</b><div class="muted">softmax 0.0002</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td><div class="muted">role:  ·
+ privileged:  · ticket </div></td>
+<td>11 issue(s)<div class="muted">no context CSV row or alert JSON provided; context missing<br>ticket_id: missing<br>timestamp: missing<br>claimed_employee: missing<br>request_type: missing<br>claimed_role: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">R-FC-INTENT;R-FC-CTX</td>
+<td><b>0.71 s</b></td></tr><tr><td class="mono">TC-01<div class="muted">2026-11-22T23:11:43+00:00</div></td>
+<td><span class="badge" style="background:#d35400">L3 High</span><div class="hold">FAIL-CLOSED</div></td>
+<td>Escalate case and evidence to a SOC analyst; authentication waits for analyst review.<div class="muted">class: —</div></td><td><b>human</b><div class="muted">softmax 0.0001</div></td>
+<td><b>suspicious</b></td><td><span class="muted">none detected</span></td>
+<td><div class="muted">role:  ·
+ privileged:  · ticket </div></td>
+<td>11 issue(s)<div class="muted">no context CSV row or alert JSON provided; context missing<br>ticket_id: missing<br>timestamp: missing<br>claimed_employee: missing<br>request_type: missing<br>claimed_role: missing</div></td>
+<td class="mono">none</td>
+<td class="mono">R-FC-INTENT;R-FC-CTX</td>
+<td><b>0.76 s</b></td></tr></tbody></table>
+<h2>Mitigation approval gate (human-in-the-loop)</h2>
+<div class="sub">Pending 0 · Approved 0 · Denied 0 · Expired 86 · audit chain verified: OK: 219 entries, head=b5fe77dca4238179a9444f0592a50e132510777cfc0c82b3221fb158e222a041. All mitigations are SIMULATED and run only after an analyst replies <b>APPROVE &lt;action-id&gt;</b>; <b>DENY &lt;action-id&gt;</b> closes them.</div>
+<table><thead><tr><th>Action ID</th><th>Case</th><th>Type</th><th>Target</th><th>Level</th><th>Status</th><th>Analyst decision</th><th>Execution</th></tr></thead><tbody><tr><td class="mono">ACT-D763FFDB-BLK-A50D</td><td class="mono">DG-D763FFDB</td>
+<td>BLOCK_IP</td><td>185.220.101.1/32 (24 h) [voip_source_ip]</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-D763FFDB-TKT-96C9</td><td class="mono">DG-D763FFDB</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-D763FFDB</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-859E67FA-BLK-E461</td><td class="mono">DG-859E67FA</td>
+<td>BLOCK_IP</td><td>185.220.101.1/32 (24 h) [voip_source_ip]</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-859E67FA-TKT-4F1C</td><td class="mono">DG-859E67FA</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-859E67FA</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-73503204-BLK-7FB8</td><td class="mono">DG-73503204</td>
+<td>BLOCK_IP</td><td>185.220.101.1/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-73503204-TKT-E907</td><td class="mono">DG-73503204</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-73503204</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-62A7C747-BLK-0C4C</td><td class="mono">DG-62A7C747</td>
+<td>BLOCK_IP</td><td>185.220.101.1/32 (24 h) [voip_source_ip]</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-62A7C747-TKT-D3B9</td><td class="mono">DG-62A7C747</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-62A7C747</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-539A762E-BLK-1589</td><td class="mono">DG-539A762E</td>
+<td>BLOCK_IP</td><td>185.220.101.1/32 (24 h) [voip_source_ip]</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-539A762E-TKT-570B</td><td class="mono">DG-539A762E</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-539A762E</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-20C92F20-BLK-DC05</td><td class="mono">DG-20C92F20</td>
+<td>BLOCK_IP</td><td>185.220.101.1/32 (24 h) [voip_source_ip]</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-20C92F20-TKT-4B61</td><td class="mono">DG-20C92F20</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-20C92F20</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-1049383A-BLK-49A9</td><td class="mono">DG-1049383A</td>
+<td>BLOCK_IP</td><td>185.220.101.1/32 (24 h) [voip_source_ip]</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-1049383A-TKT-81A4</td><td class="mono">DG-1049383A</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-1049383A</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-0142465B-BLK-A8B1</td><td class="mono">DG-0142465B</td>
+<td>BLOCK_IP</td><td>185.220.101.1/32 (24 h) [voip_source_ip]</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-0142465B-TKT-D19F</td><td class="mono">DG-0142465B</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-0142465B</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-FBCD999E-BLK-A231</td><td class="mono">DG-FBCD999E</td>
+<td>BLOCK_IP</td><td>8.8.8.8/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-FBCD999E-TKT-6E0D</td><td class="mono">DG-FBCD999E</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-FBCD999E</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-E5826DC5-BLK-A7D0</td><td class="mono">DG-E5826DC5</td>
+<td>BLOCK_IP</td><td>8.8.8.8/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-E5826DC5-TKT-4E64</td><td class="mono">DG-E5826DC5</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-E5826DC5</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-B3E4C987-BLK-5694</td><td class="mono">DG-B3E4C987</td>
+<td>BLOCK_IP</td><td>8.8.8.8/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-B3E4C987-TKT-C7C2</td><td class="mono">DG-B3E4C987</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-B3E4C987</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-9E8E3573-BLK-D435</td><td class="mono">DG-9E8E3573</td>
+<td>BLOCK_IP</td><td>8.8.8.8/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-9E8E3573-TKT-24CA</td><td class="mono">DG-9E8E3573</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-9E8E3573</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-89FAAE5E-BLK-82C3</td><td class="mono">DG-89FAAE5E</td>
+<td>BLOCK_IP</td><td>8.8.8.8/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-89FAAE5E-TKT-8D88</td><td class="mono">DG-89FAAE5E</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-89FAAE5E</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-54358DCA-BLK-F46F</td><td class="mono">DG-54358DCA</td>
+<td>BLOCK_IP</td><td>8.8.8.8/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-54358DCA-TKT-6C14</td><td class="mono">DG-54358DCA</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-54358DCA</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-47DE8D04-BLK-56C3</td><td class="mono">DG-47DE8D04</td>
+<td>BLOCK_IP</td><td>8.8.8.8/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-47DE8D04-TKT-FF19</td><td class="mono">DG-47DE8D04</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-47DE8D04</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-26B42819-BLK-FD9E</td><td class="mono">DG-26B42819</td>
+<td>BLOCK_IP</td><td>8.8.8.8/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-26B42819-TKT-6F31</td><td class="mono">DG-26B42819</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-26B42819</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-FA8CCE28-BLK-EEA5</td><td class="mono">DG-FA8CCE28</td>
+<td>BLOCK_IP</td><td>8.8.8.8/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-FA8CCE28-TKT-82BC</td><td class="mono">DG-FA8CCE28</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-FA8CCE28</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-EEF5C03B-BLK-7C4D</td><td class="mono">DG-EEF5C03B</td>
+<td>BLOCK_IP</td><td>8.8.8.8/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-EEF5C03B-TKT-FC63</td><td class="mono">DG-EEF5C03B</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-EEF5C03B</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-DE25D581-BLK-A49E</td><td class="mono">DG-DE25D581</td>
+<td>BLOCK_IP</td><td>8.8.8.8/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-DE25D581-TKT-9D23</td><td class="mono">DG-DE25D581</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-DE25D581</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-97C71C2E-BLK-BCE0</td><td class="mono">DG-97C71C2E</td>
+<td>BLOCK_IP</td><td>8.8.8.8/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-97C71C2E-TKT-596A</td><td class="mono">DG-97C71C2E</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-97C71C2E</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-915E019B-BLK-EBCF</td><td class="mono">DG-915E019B</td>
+<td>BLOCK_IP</td><td>8.8.8.8/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-915E019B-TKT-AA81</td><td class="mono">DG-915E019B</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-915E019B</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-7675287B-BLK-0F98</td><td class="mono">DG-7675287B</td>
+<td>BLOCK_IP</td><td>8.8.8.8/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-7675287B-TKT-B436</td><td class="mono">DG-7675287B</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-7675287B</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-75687705-BLK-7526</td><td class="mono">DG-75687705</td>
+<td>BLOCK_IP</td><td>8.8.8.8/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-75687705-TKT-A445</td><td class="mono">DG-75687705</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-75687705</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-297A438C-BLK-315B</td><td class="mono">DG-297A438C</td>
+<td>BLOCK_IP</td><td>8.8.8.8/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-297A438C-TKT-4E36</td><td class="mono">DG-297A438C</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-297A438C</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-FA0741A8-BLK-28CB</td><td class="mono">DG-FA0741A8</td>
+<td>BLOCK_IP</td><td>185.220.101.1/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-FA0741A8-TKT-1642</td><td class="mono">DG-FA0741A8</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-FA0741A8</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-B30F2260-BLK-8611</td><td class="mono">DG-B30F2260</td>
+<td>BLOCK_IP</td><td>185.220.101.1/32 (24 h) [voip_source_ip]</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-B30F2260-TKT-9124</td><td class="mono">DG-B30F2260</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-B30F2260</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-98CEE12F-BLK-1C89</td><td class="mono">DG-98CEE12F</td>
+<td>BLOCK_IP</td><td>185.220.101.1/32 (24 h) [voip_source_ip]</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-98CEE12F-TKT-3AE1</td><td class="mono">DG-98CEE12F</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-98CEE12F</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-85A85688-BLK-B3C4</td><td class="mono">DG-85A85688</td>
+<td>BLOCK_IP</td><td>185.220.101.1/32 (24 h) [voip_source_ip]</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-85A85688-TKT-82D7</td><td class="mono">DG-85A85688</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-85A85688</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-58CDC73B-BLK-21A7</td><td class="mono">DG-58CDC73B</td>
+<td>BLOCK_IP</td><td>185.220.101.1/32 (24 h) [voip_source_ip]</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-58CDC73B-TKT-88AD</td><td class="mono">DG-58CDC73B</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-58CDC73B</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-451CE1E3-BLK-DDC2</td><td class="mono">DG-451CE1E3</td>
+<td>BLOCK_IP</td><td>185.220.101.1/32 (24 h) [voip_source_ip]</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-451CE1E3-TKT-3CE1</td><td class="mono">DG-451CE1E3</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-451CE1E3</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-1EB92C38-BLK-AC69</td><td class="mono">DG-1EB92C38</td>
+<td>BLOCK_IP</td><td>185.220.101.1/32 (24 h) [voip_source_ip]</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-1EB92C38-TKT-7400</td><td class="mono">DG-1EB92C38</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-1EB92C38</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-1D57AAB4-BLK-0776</td><td class="mono">DG-1D57AAB4</td>
+<td>BLOCK_IP</td><td>185.220.101.1/32 (24 h) [voip_source_ip]</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-1D57AAB4-TKT-F4B0</td><td class="mono">DG-1D57AAB4</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-1D57AAB4</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-F6EE07FC-TKT-88B1</td><td class="mono">DG-F6EE07FC</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-F6EE07FC</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-D340755E-TKT-F9BA</td><td class="mono">DG-D340755E</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-D340755E</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-6FC3D709-TKT-C9D2</td><td class="mono">DG-6FC3D709</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-6FC3D709</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-6D96861E-TKT-87B7</td><td class="mono">DG-6D96861E</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-6D96861E</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-65FB78E7-TKT-3E4D</td><td class="mono">DG-65FB78E7</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-65FB78E7</td><td>L4</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-564FC174-TKT-58CE</td><td class="mono">DG-564FC174</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-564FC174</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-46C07EC4-TKT-6BC3</td><td class="mono">DG-46C07EC4</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-46C07EC4</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-09F634DD-TKT-AA50</td><td class="mono">DG-09F634DD</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-09F634DD</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-731EC7D8-TKT-A7B6</td><td class="mono">DG-731EC7D8</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-731EC7D8</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-48AFCB41-TKT-8964</td><td class="mono">DG-48AFCB41</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-48AFCB41</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-39758E8C-TKT-AF01</td><td class="mono">DG-39758E8C</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-39758E8C</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-38048978-TKT-57BC</td><td class="mono">DG-38048978</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-38048978</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-2083DEAD-TKT-2F32</td><td class="mono">DG-2083DEAD</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-2083DEAD</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-11F155B4-TKT-F36E</td><td class="mono">DG-11F155B4</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket DG-11F155B4</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-2D51088D-TKT-238E</td><td class="mono">TC-08</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket UNKNOWN</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-CB4D2192-TKT-6D45</td><td class="mono">TC-07</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket UNKNOWN</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-AD68C0F1-TKT-4B37</td><td class="mono">TC-06</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket UNKNOWN</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-460C0D72-TKT-FAED</td><td class="mono">TC-05</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket UNKNOWN</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-EEA10B8F-TKT-D938</td><td class="mono">TC-04</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket UNKNOWN</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-8ED92391-TKT-8DBE</td><td class="mono">TC-03</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket UNKNOWN</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-7A25AF96-TKT-BAF6</td><td class="mono">TC-02</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket UNKNOWN</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr><tr><td class="mono">ACT-164FE4D2-TKT-89AD</td><td class="mono">TC-01</td>
+<td>OPEN_TICKET</td><td>SOC incident for help-desk ticket UNKNOWN</td><td>L3</td>
+<td><span class="badge" style="background:#7f8c8d">EXPIRED</span>
+</td>
+<td><span class="muted">awaiting analyst</span></td>
+<td><span class="muted">not executed</span></td></tr></tbody></table>
+<footer>Source: results.csv SHA-256 <span class="mono">8e6e6bf2db76ddb65181d12bfaaba74f4aa25069dca5c27250d56cb79da520f7</span>.
+Voice scores come from the AASIST-L model (higher softmax/score = more likely AI-generated);
+intent from the rules-based transcript analyzer. No transcript text is shown or stored here.
+DeepGuard recommends; SOC analysts decide (human-in-the-loop). Clip IDs are neutral; class and
+gender are not inputs.</footer>
+</body></html>

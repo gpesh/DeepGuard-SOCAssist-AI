@@ -1,0 +1,81 @@
+{
+ "run_id": "20261122T235742-bff5",
+ "case_id": "DG-65FB78E7",
+ "received_utc": "2026-11-22T23:57:42+00:00",
+ "alert": {
+  "source_sha256": "3bbbe2c7d2137d028d8e08bdaa604fbee3e26e985c8e8bf727ac45e33407357a",
+  "fields": {
+   "ticket_id": "DG-65FB78E7",
+   "timestamp": null,
+   "claimed_employee": null,
+   "request_type": "password_reset",
+   "claimed_role": "executive",
+   "privileged_request": true,
+   "source_ip": null,
+   "callback_number": null,
+   "caller_email": null,
+   "audio_sha256": null,
+   "voip_source_ip": null
+  },
+  "issues": [
+   "context from CSV row (fields not in the CSV are reported missing)",
+   "timestamp: missing",
+   "claimed_employee: missing",
+   "source_ip: missing",
+   "callback_number: missing",
+   "caller_email: missing",
+   "audio_sha256: missing"
+  ],
+  "iocs": {
+   "ipv4": [],
+   "invalid_ipv4": [],
+   "emails": [],
+   "phones": [],
+   "sha256": [],
+   "urls": []
+  },
+  "junk_lines": 0,
+  "ip_class": null,
+  "voip_ip_status": "missing",
+  "context_valid": true,
+  "context_errors": [],
+  "clip_id": "DG-65FB78E7",
+  "notes_present": false
+ },
+ "audio_sha256": "b484d6c06812dd599a4c860ad4749844d1334ee06dec3e830a3b6ae895354f79",
+ "risk_level": 4,
+ "risk_name": "CRITICAL",
+ "action": "HOLD authentication and escalate IMMEDIATELY to a SOC analyst for a decision.",
+ "voice_band": "AI-moderate",
+ "spoof_softmax": 0.9989,
+ "intent_label": "adversarial",
+ "cue_labels": [
+  "authority",
+  "liking",
+  "sensitive_request_spoken"
+ ],
+ "rules_fired": [
+  "R-AIM-ADV-HR"
+ ],
+ "fail_closed": false,
+ "provisional": true,
+ "stage_ms": {
+  "validation": 8.0,
+  "transcription": 915.9,
+  "preprocessing": 0.0,
+  "detection": 538.2,
+  "intent": 0.2,
+  "risk_scoring": 0.3,
+  "classification_total": 925.1,
+  "alert": 1.8
+ },
+ "startup_ms": 2672.2,
+ "ip_reputation": {},
+ "mitigations": [
+  "ACT-65FB78E7-TKT-3E4D"
+ ],
+ "mitigations_skipped": [
+  "SUSPEND_AUTH: claimed employee missing/invalid; analyst must identify account",
+  "BLOCK_IP: source IP missing or malformed"
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "run_id": "20261122T231143-f800",
+ "case_id": "TC-01",
+ "received_utc": "2026-11-22T23:11:43+00:00",
+ "alert": {
+  "source_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "fields": {
+   "ticket_id": null,
+   "timestamp": null,
+   "claimed_employee": null,
+   "request_type": null,
+   "claimed_role": null,
+   "privileged_request": null,
+   "source_ip": null,
+   "callback_number": null,
+   "caller_email": null,
+   "audio_sha256": null
+  },
+  "issues": [
+   "no context CSV row or alert JSON provided; context missing",
+   "ticket_id: missing",
+   "timestamp: missing",
+   "claimed_employee: missing",
+   "request_type: missing",
+   "claimed_role: missing",
+   "privileged_request: missing",
+   "source_ip: missing",
+   "callback_number: missing",
+   "caller_email: missing",
+   "audio_sha256: missing"
+  ],
+  "iocs": {
+   "ipv4": [],
+   "invalid_ipv4": [],
+   "emails": [],
+   "phones": [],
+   "sha256": [],
+   "urls": []
+  },
+  "junk_lines": 0,
+  "ip_class": null,
+  "context_valid": false,
+  "context_errors": [
+   "request_type missing/invalid",
+   "claimed_role missing/invalid",
+   "privileged_request missing/invalid",
+   "ticket_id missing/invalid"
+  ],
+  "clip_id": null,
+  "notes_present": false
+ },
+ "audio_sha256": "7c739d61cbdc0319287c6cd23e696334dd4b149526197f43da6a595c3b4ff39e",
+ "risk_level": 3,
+ "risk_name": "HIGH",
+ "action": "Escalate case and evidence to a SOC analyst; authentication waits for analyst review.",
+ "voice_band": "human",
+ "spoof_softmax": 0.0001,
+ "intent_label": "suspicious",
+ "cue_labels": [],
+ "rules_fired": [
+  "R-FC-INTENT",
+  "R-FC-CTX"
+ ],
+ "fail_closed": true,
+ "provisional": true,
+ "stage_ms": {
+  "validation": 4.6,
+  "transcription": 750.2,
+  "preprocessing": 0.0,
+  "detection": 478.9,
+  "intent": 0.0,
+  "risk_scoring": 0.3,
+  "classification_total": 755.7,
+  "alert": 2.7
+ },
+ "startup_ms": 2911.7,
+ "mitigations": [
+  "ACT-164FE4D2-TKT-89AD"
+ ],
+ "mitigations_skipped": [
+  "SUSPEND_AUTH: claimed employee missing/invalid; analyst must identify account",
+  "BLOCK_IP: source IP missing or malformed"
+ ]
+}

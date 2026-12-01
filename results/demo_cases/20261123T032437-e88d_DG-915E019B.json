@@ -1,0 +1,94 @@
+{
+ "run_id": "20261123T032437-e88d",
+ "case_id": "DG-915E019B",
+ "received_utc": "2026-11-23T03:24:37+00:00",
+ "alert": {
+  "source_sha256": "86aecc56e19677b3e1d9dee6d75cb6caf9e1ab4807fb64a0f7fb94ebb74f6b50",
+  "fields": {
+   "ticket_id": "DG-915E019B",
+   "timestamp": null,
+   "claimed_employee": null,
+   "request_type": "privileged_access",
+   "claimed_role": "manager",
+   "privileged_request": false,
+   "source_ip": null,
+   "callback_number": null,
+   "caller_email": null,
+   "audio_sha256": null,
+   "voip_source_ip": "8.8.8.8"
+  },
+  "issues": [
+   "context from CSV row (fields not in the CSV are reported missing)",
+   "timestamp: missing",
+   "claimed_employee: missing",
+   "source_ip: missing",
+   "callback_number: missing",
+   "caller_email: missing",
+   "audio_sha256: missing"
+  ],
+  "iocs": {
+   "ipv4": [
+    {
+     "ip": "8.8.8.8",
+     "class": "global"
+    }
+   ],
+   "invalid_ipv4": [],
+   "emails": [],
+   "phones": [],
+   "sha256": [],
+   "urls": []
+  },
+  "junk_lines": 0,
+  "ip_class": null,
+  "voip_ip_status": "ok",
+  "context_valid": true,
+  "context_errors": [],
+  "clip_id": "DG-915E019B",
+  "notes_present": false
+ },
+ "audio_sha256": "c8d597e6dbe4f965440a15ef94a7bbb474f0af9b85db929269b57eddef81e294",
+ "risk_level": 3,
+ "risk_name": "HIGH",
+ "action": "Escalate case and evidence to a SOC analyst; authentication waits for analyst review.",
+ "voice_band": "AI-moderate",
+ "spoof_softmax": 0.9839,
+ "intent_label": "suspicious",
+ "cue_labels": [
+  "sensitive_request_spoken"
+ ],
+ "rules_fired": [],
+ "fail_closed": false,
+ "provisional": true,
+ "stage_ms": {
+  "validation": 7.4,
+  "transcription": 817.7,
+  "preprocessing": 0.0,
+  "detection": 645.7,
+  "intent": 0.5,
+  "ip_reputation_wait": 0.0,
+  "risk_scoring": 0.4,
+  "classification_total": 826.5,
+  "alert": 4.4
+ },
+ "startup_ms": 2972.5,
+ "ip_reputation": {
+  "ip": "8.8.8.8",
+  "status": "checked",
+  "abuse_confidence_score": 0,
+  "is_tor": false,
+  "country_code": "US",
+  "usage_type": "Content Delivery Network",
+  "total_reports": 216,
+  "detail": null,
+  "cached": true,
+  "checked_utc": "2026-11-22T23:55:47+00:00"
+ },
+ "mitigations": [
+  "ACT-915E019B-TKT-AA81",
+  "ACT-915E019B-BLK-EBCF"
+ ],
+ "mitigations_skipped": [
+  "SUSPEND_AUTH: claimed employee missing/invalid; analyst must identify account"
+ ]
+}

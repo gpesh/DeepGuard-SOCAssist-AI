@@ -1,0 +1,83 @@
+{
+ "run_id": "20261122T235747-4994",
+ "case_id": "DG-6D96861E",
+ "received_utc": "2026-11-22T23:57:47+00:00",
+ "alert": {
+  "source_sha256": "c2cb0aaf30728c3dba7a6653b4e705700367a9a7cdb57048e93c7f466b7e29bb",
+  "fields": {
+   "ticket_id": "DG-6D96861E",
+   "timestamp": null,
+   "claimed_employee": null,
+   "request_type": null,
+   "claimed_role": null,
+   "privileged_request": true,
+   "source_ip": null,
+   "callback_number": null,
+   "caller_email": null,
+   "audio_sha256": null,
+   "voip_source_ip": null
+  },
+  "issues": [
+   "context from CSV row (fields not in the CSV are reported missing)",
+   "timestamp: missing",
+   "claimed_employee: missing",
+   "request_type: unknown value 'device registration'",
+   "claimed_role: unknown value 'director'",
+   "source_ip: missing",
+   "callback_number: missing",
+   "caller_email: missing",
+   "audio_sha256: missing"
+  ],
+  "iocs": {
+   "ipv4": [],
+   "invalid_ipv4": [],
+   "emails": [],
+   "phones": [],
+   "sha256": [],
+   "urls": []
+  },
+  "junk_lines": 0,
+  "ip_class": null,
+  "voip_ip_status": "missing",
+  "context_valid": false,
+  "context_errors": [
+   "request_type missing/invalid",
+   "claimed_role missing/invalid"
+  ],
+  "clip_id": "DG-6D96861E",
+  "notes_present": false
+ },
+ "audio_sha256": "b1e171de6415a6a172c7d1eb4a7cb1693fc490609bb30cf5b2ab60eb12960c85",
+ "risk_level": 3,
+ "risk_name": "HIGH",
+ "action": "Escalate case and evidence to a SOC analyst; authentication waits for analyst review.",
+ "voice_band": "human",
+ "spoof_softmax": 0.2245,
+ "intent_label": "suspicious",
+ "cue_labels": [],
+ "rules_fired": [
+  "R-FC-INTENT",
+  "R-FC-CTX"
+ ],
+ "fail_closed": true,
+ "provisional": true,
+ "stage_ms": {
+  "validation": 6.0,
+  "transcription": 804.3,
+  "preprocessing": 0.0,
+  "detection": 562.3,
+  "intent": 0.0,
+  "risk_scoring": 0.3,
+  "classification_total": 811.2,
+  "alert": 2.7
+ },
+ "startup_ms": 2680.8,
+ "ip_reputation": {},
+ "mitigations": [
+  "ACT-6D96861E-TKT-87B7"
+ ],
+ "mitigations_skipped": [
+  "SUSPEND_AUTH: claimed employee missing/invalid; analyst must identify account",
+  "BLOCK_IP: source IP missing or malformed"
+ ]
+}

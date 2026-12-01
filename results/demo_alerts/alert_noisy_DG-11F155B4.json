@@ -1,0 +1,17 @@
+=== helpdesk export v2.3 (partial) ===
+WARN: field mapping incomplete for 2 fields
+%%%% garbage-line-0x1f %%%%
+{
+  "clip_id": "DG-11F155B4",
+  "ticket_id": "HD-2026-10423",
+  "timestamp": "2026-11-21T14:20:03Z",
+  "claimed_employee": "Sam Rivera",
+  "request_type": "password reset",
+  "source_ip": "203.0.113.300",
+  "callback_number": "call me back!!",
+  "caller_email": "s.rivera[at]mail.example",
+  "audio_sha256": "F0C91EF8CB1EEBD44BDAC316133A927ED6BBB250AFAA55E7B9F23A78E530F496",
+  "x_debug": "true",
+  "notes": "caller wants the code sent to s.rivera.personal[at]mail.example, alt number +1 555 0123 456, said VPN egress was 198.51.100[.]23"
+}
+-- end of export -- trailing junk ~~~

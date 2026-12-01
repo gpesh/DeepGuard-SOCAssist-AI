@@ -1,0 +1,84 @@
+{
+ "run_id": "20261122T231203-e32a",
+ "case_id": "TC-06",
+ "received_utc": "2026-11-22T23:12:03+00:00",
+ "alert": {
+  "source_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "fields": {
+   "ticket_id": null,
+   "timestamp": null,
+   "claimed_employee": null,
+   "request_type": null,
+   "claimed_role": null,
+   "privileged_request": null,
+   "source_ip": null,
+   "callback_number": null,
+   "caller_email": null,
+   "audio_sha256": null
+  },
+  "issues": [
+   "no context CSV row or alert JSON provided; context missing",
+   "ticket_id: missing",
+   "timestamp: missing",
+   "claimed_employee: missing",
+   "request_type: missing",
+   "claimed_role: missing",
+   "privileged_request: missing",
+   "source_ip: missing",
+   "callback_number: missing",
+   "caller_email: missing",
+   "audio_sha256: missing"
+  ],
+  "iocs": {
+   "ipv4": [],
+   "invalid_ipv4": [],
+   "emails": [],
+   "phones": [],
+   "sha256": [],
+   "urls": []
+  },
+  "junk_lines": 0,
+  "ip_class": null,
+  "context_valid": false,
+  "context_errors": [
+   "request_type missing/invalid",
+   "claimed_role missing/invalid",
+   "privileged_request missing/invalid",
+   "ticket_id missing/invalid"
+  ],
+  "clip_id": null,
+  "notes_present": false
+ },
+ "audio_sha256": "182928e19fe897cf00c9d33c5dab881c056f3c0e1dd45b91adae23d9f6598f6e",
+ "risk_level": 3,
+ "risk_name": "HIGH",
+ "action": "Escalate case and evidence to a SOC analyst; authentication waits for analyst review.",
+ "voice_band": "AI-moderate",
+ "spoof_softmax": 0.9759,
+ "intent_label": "suspicious",
+ "cue_labels": [],
+ "rules_fired": [
+  "R-FC-INTENT",
+  "R-FC-CTX"
+ ],
+ "fail_closed": true,
+ "provisional": true,
+ "stage_ms": {
+  "validation": 4.4,
+  "transcription": 792.6,
+  "preprocessing": 0.0,
+  "detection": 566.3,
+  "intent": 0.0,
+  "risk_scoring": 0.3,
+  "classification_total": 798.2,
+  "alert": 5.5
+ },
+ "startup_ms": 2611.3,
+ "mitigations": [
+  "ACT-AD68C0F1-TKT-4B37"
+ ],
+ "mitigations_skipped": [
+  "SUSPEND_AUTH: claimed employee missing/invalid; analyst must identify account",
+  "BLOCK_IP: source IP missing or malformed"
+ ]
+}

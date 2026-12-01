@@ -1,0 +1,92 @@
+{
+ "run_id": "20261123T040049-e735",
+ "case_id": "DG-E5826DC5",
+ "received_utc": "2026-11-23T04:00:49+00:00",
+ "alert": {
+  "source_sha256": "b7075634292524d8b780526606ee2736974aaed7eb8a69f8df10ff85f14007fd",
+  "fields": {
+   "ticket_id": "DG-E5826DC5",
+   "timestamp": null,
+   "claimed_employee": null,
+   "request_type": "general",
+   "claimed_role": "employee",
+   "privileged_request": false,
+   "source_ip": null,
+   "callback_number": null,
+   "caller_email": null,
+   "audio_sha256": null,
+   "voip_source_ip": "8.8.8.8"
+  },
+  "issues": [
+   "context from CSV row (fields not in the CSV are reported missing)",
+   "timestamp: missing",
+   "claimed_employee: missing",
+   "source_ip: missing",
+   "callback_number: missing",
+   "caller_email: missing",
+   "audio_sha256: missing"
+  ],
+  "iocs": {
+   "ipv4": [
+    {
+     "ip": "8.8.8.8",
+     "class": "global"
+    }
+   ],
+   "invalid_ipv4": [],
+   "emails": [],
+   "phones": [],
+   "sha256": [],
+   "urls": []
+  },
+  "junk_lines": 0,
+  "ip_class": null,
+  "voip_ip_status": "ok",
+  "context_valid": true,
+  "context_errors": [],
+  "clip_id": "DG-E5826DC5",
+  "notes_present": false
+ },
+ "audio_sha256": "0b142e89d19a7471a8cc26414130fc1749cf7de45615f5b050e18ff71ef3e66e",
+ "risk_level": 3,
+ "risk_name": "HIGH",
+ "action": "Escalate case and evidence to a SOC analyst; authentication waits for analyst review.",
+ "voice_band": "AI-moderate",
+ "spoof_softmax": 0.9606,
+ "intent_label": "suspicious",
+ "cue_labels": [],
+ "rules_fired": [],
+ "fail_closed": false,
+ "provisional": true,
+ "stage_ms": {
+  "validation": 5.8,
+  "transcription": 810.8,
+  "preprocessing": 0.0,
+  "detection": 458.6,
+  "intent": 0.3,
+  "ip_reputation_wait": 0.0,
+  "risk_scoring": 0.4,
+  "classification_total": 817.8,
+  "alert": 2.4
+ },
+ "startup_ms": 2135.7,
+ "ip_reputation": {
+  "ip": "8.8.8.8",
+  "status": "checked",
+  "abuse_confidence_score": 0,
+  "is_tor": false,
+  "country_code": "US",
+  "usage_type": "Content Delivery Network",
+  "total_reports": 216,
+  "detail": null,
+  "cached": true,
+  "checked_utc": "2026-11-22T23:55:47+00:00"
+ },
+ "mitigations": [
+  "ACT-E5826DC5-TKT-4E64",
+  "ACT-E5826DC5-BLK-A7D0"
+ ],
+ "mitigations_skipped": [
+  "SUSPEND_AUTH: claimed employee missing/invalid; analyst must identify account"
+ ]
+}
